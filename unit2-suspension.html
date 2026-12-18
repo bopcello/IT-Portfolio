@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +18,22 @@
             --accent-coral: #ff7e5f;
             --accent-amber: #feb47b;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar, body::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg-main);
@@ -32,6 +48,7 @@
             flex-direction: column;
             gap: 10px;
         }
+
         .lab-header {
             display: flex;
             justify-content: space-between;
@@ -40,19 +57,25 @@
             gap: 8px;
             flex-shrink: 0;
         }
+
         .lab-header h1 {
             font-size: 1.15rem;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .lab-header p { color: var(--text-dim); font-size: 0.78rem; }
+
+        .lab-header p {
+            color: var(--text-dim);
+            font-size: 0.78rem;
+        }
 
         .preset-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
         }
+
         .btn {
             cursor: pointer;
             padding: 5px 10px;
@@ -64,12 +87,21 @@
             font-weight: 600;
             transition: all 0.16s ease;
         }
-        .btn:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+
+        .btn:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
         .btn.active {
             background: linear-gradient(135deg, rgba(79, 172, 254, 0.25), rgba(56, 239, 125, 0.2));
             border-color: var(--accent-cyan);
         }
-        .btn.danger { border-color: rgba(255, 126, 95, 0.45); color: #ffb3a1; }
+
+        .btn.danger {
+            border-color: rgba(255, 126, 95, 0.45);
+            color: #ffb3a1;
+        }
 
         .layout {
             flex: 1;
@@ -90,6 +122,7 @@
             min-height: 0;
             min-width: 0;
         }
+
         .card-title {
             font-size: 0.85rem;
             font-weight: 700;
@@ -100,15 +133,28 @@
             color: var(--text-main);
             flex-shrink: 0;
         }
+
         .badge {
             font-size: 0.7rem;
             padding: 2px 8px;
             border-radius: 999px;
             font-weight: 700;
         }
-        .badge-stable { background: rgba(56, 239, 125, 0.18); color: #5ef296; }
-        .badge-marginal { background: rgba(254, 180, 123, 0.2); color: #feb47b; }
-        .badge-unstable { background: rgba(255, 126, 95, 0.22); color: #ff8c73; }
+
+        .badge-stable {
+            background: rgba(56, 239, 125, 0.18);
+            color: #5ef296;
+        }
+
+        .badge-marginal {
+            background: rgba(254, 180, 123, 0.2);
+            color: #feb47b;
+        }
+
+        .badge-unstable {
+            background: rgba(255, 126, 95, 0.22);
+            color: #ff8c73;
+        }
 
         canvas {
             width: 100%;
@@ -117,9 +163,21 @@
             background: #0d0b1e;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        #carCanvas { height: 340px; }
-        #sPlaneCanvas, #waveCanvas { height: 235px; }
-        .layout > *, .right-col > * { min-width: 0; min-height: 0; }
+
+        #carCanvas {
+            height: 340px;
+        }
+
+        #sPlaneCanvas,
+        #waveCanvas {
+            height: 235px;
+        }
+
+        .layout>*,
+        .right-col>* {
+            min-width: 0;
+            min-height: 0;
+        }
 
         .controls-grid {
             display: grid;
@@ -128,12 +186,14 @@
             margin-top: 8px;
             flex-shrink: 0;
         }
+
         .ctrl-item {
             background: rgba(255, 255, 255, 0.025);
             border: 1px solid var(--card-border);
             border-radius: 8px;
             padding: 6px 9px;
         }
+
         .ctrl-item label {
             display: flex;
             justify-content: space-between;
@@ -142,12 +202,18 @@
             font-weight: 600;
             margin-bottom: 3px;
         }
-        .ctrl-item label span { color: var(--accent-blue); font-family: monospace; }
+
+        .ctrl-item label span {
+            color: var(--accent-blue);
+            font-family: monospace;
+        }
+
         input[type="range"] {
             width: 100%;
             accent-color: var(--accent-blue);
             cursor: pointer;
         }
+
         select {
             width: 100%;
             padding: 4px 6px;
@@ -165,6 +231,7 @@
             margin-top: 8px;
             flex-shrink: 0;
         }
+
         .metric-box {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--card-border);
@@ -172,8 +239,19 @@
             padding: 5px 8px;
             text-align: center;
         }
-        .metric-val { font-size: 0.88rem; font-weight: 700; color: var(--accent-cyan); font-family: monospace; }
-        .metric-lbl { font-size: 0.67rem; color: var(--text-dim); margin-top: 1px; }
+
+        .metric-val {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            font-family: monospace;
+        }
+
+        .metric-lbl {
+            font-size: 0.67rem;
+            color: var(--text-dim);
+            margin-top: 1px;
+        }
 
         .analogy-box {
             margin-top: 7px;
@@ -185,28 +263,71 @@
             color: var(--text-dim);
             flex-shrink: 0;
         }
-        .analogy-box strong { color: var(--text-main); }
-        .right-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-        .right-col .card { flex: 1; min-height: 0; }
+
+        .analogy-box strong {
+            color: var(--text-main);
+        }
+
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+        }
+
+        .right-col .card {
+            flex: 1;
+            min-height: 0;
+        }
 
         @media (max-width: 960px) {
-            body { height: auto; width: 100%; overflow-y: auto; overflow-x: hidden; padding: 12px; }
-            .layout { grid-template-columns: 1fr; flex: none; }
-            .controls-grid { grid-template-columns: repeat(2, 1fr); }
-            .metrics-row { grid-template-columns: repeat(2, 1fr); }
-            #carCanvas { flex: none; height: 270px; }
-            #sPlaneCanvas, #waveCanvas { flex: none; height: 210px; }
+            body {
+                height: auto;
+                width: 100%;
+                overflow-y: auto;
+                overflow-x: hidden;
+                padding: 12px;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                flex: none;
+            }
+
+            .controls-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metrics-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #carCanvas {
+                flex: none;
+                height: 270px;
+            }
+
+            #sPlaneCanvas,
+            #waveCanvas {
+                flex: none;
+                height: 210px;
+            }
         }
+
         @media (max-width: 520px) {
-            .controls-grid { grid-template-columns: 1fr; }
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="lab-header">
         <div>
-            <h1>Unit 2 Lab: Car Suspension, RLC Analogy &amp; s-Plane Dynamics</h1>
-            <p>Explore 2nd-order Laplace poles, damping ratio (&zeta;), natural frequency (&omega;<sub>n</sub>), and transient response on a live quarter-car suspension.</p>
+            <h1>🚗 Unit 2 Lab: Car Suspension, RLC Analogy &amp; s-Plane Dynamics</h1>
+            <p>Explore 2nd-order Laplace poles, damping ratio (&zeta;), natural frequency (&omega;<sub>n</sub>), and
+                transient response on a live quarter-car suspension.</p>
         </div>
         <div class="preset-bar">
             <button class="btn active" onclick="applyPreset('underdamped', this)">Underdamped (&zeta;=0.25)</button>
@@ -214,8 +335,12 @@
             <button class="btn" onclick="applyPreset('overdamped', this)">Overdamped (&zeta;=1.8)</button>
             <button class="btn" onclick="applyPreset('undamped', this)">Undamped (&zeta;=0)</button>
             <button class="btn danger" onclick="applyPreset('unstable', this)">Unstable (RHP Pole)</button>
-            <span class="btn" id="customModeChip" style="display:none; border-color: var(--accent-purple); color: #c4b8ff; background: rgba(139,124,248,0.18); cursor: default;">Custom Mode</span>
-            <button class="btn" onclick="placeBump()" style="margin-left:auto; border-color: var(--accent-amber); color: var(--accent-amber);">Place Bump</button>
+            <span class="btn" id="customModeChip"
+                style="display:none; border-color: var(--accent-purple); color: #c4b8ff; background: rgba(139,124,248,0.18); cursor: default;">Custom
+                Mode</span>
+            <button class="btn" onclick="placeBump()"
+                style="margin-left:auto; border-color: var(--accent-amber); color: var(--accent-amber);">🚧 Place
+                Bump</button>
         </div>
     </div>
 
@@ -274,7 +399,8 @@
             <div class="analogy-box" id="analogyBox">
                 <strong>Series RLC Circuit Analogy:</strong>
                 L = 250 mH, R = 1000 m&Omega;, C = 62.5 &mu;F &bull;
-                Transfer Function: <strong>H(s) = &omega;<sub>n</sub>&sup2; / (s&sup2; + 2&zeta;&omega;<sub>n</sub>s + &omega;<sub>n</sub>&sup2;)</strong>
+                Transfer Function: <strong>H(s) = &omega;<sub>n</sub>&sup2; / (s&sup2; + 2&zeta;&omega;<sub>n</sub>s +
+                    &omega;<sub>n</sub>&sup2;)</strong>
             </div>
         </div>
 
@@ -290,7 +416,8 @@
             <div class="card">
                 <div class="card-title">
                     <span>Height vs. Time (Last 10s Rolling)</span>
-                    <span style="font-size:0.76rem; color:var(--text-dim);">Blue: Chassis y(t) &bull; Amber: Road r(t)</span>
+                    <span style="font-size:0.76rem; color:var(--text-dim);">Blue: Chassis y(t) &bull; Amber: Road
+                        r(t)</span>
                 </div>
                 <canvas id="waveCanvas" height="225"></canvas>
             </div>
@@ -868,5 +995,5 @@
         requestAnimationFrame(loop);
     </script>
 </body>
-</html>
 
+</html>

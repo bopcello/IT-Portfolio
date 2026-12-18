@@ -39,6 +39,16 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html, body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar, body::-webkit-scrollbar, .tab-nav::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg-main);
@@ -116,10 +126,8 @@
         .tab-nav-wrap {
             background: var(--bg-elevated);
             border-bottom: 1px solid var(--card-border);
-            position: sticky;
-            top: 0;
+            position: relative;
             z-index: 50;
-            backdrop-filter: blur(12px);
         }
 
         .tab-nav {
@@ -129,7 +137,8 @@
             display: flex;
             gap: 6px;
             overflow-x: auto;
-            scrollbar-width: thin;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
 
         .tab-group-sep {
@@ -382,7 +391,7 @@
         /* Iframe Lab Container */
         .lab-frame-wrap {
             width: 100%;
-            height: calc(100vh - 54px);
+            height: 100vh;
             min-height: 600px;
             background: var(--bg-main);
             overflow: hidden;
