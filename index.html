@@ -382,8 +382,8 @@
         /* Iframe Lab Container */
         .lab-frame-wrap {
             width: 100%;
-            height: calc(100vh - 122px);
-            min-height: 460px;
+            height: calc(100vh - 54px);
+            min-height: 600px;
             background: var(--bg-main);
             overflow: hidden;
         }
@@ -903,7 +903,9 @@
             if (activeBtn) {
                 activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const headerEl = document.querySelector('.portfolio-header');
+            const targetY = (isLab && headerEl) ? headerEl.offsetHeight : 0;
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
 
         tabButtons.forEach(btn => {
