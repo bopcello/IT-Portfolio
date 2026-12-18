@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,13 +38,21 @@
             --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        html, body {
+        html,
+        body {
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
-        html::-webkit-scrollbar, body::-webkit-scrollbar, .tab-nav::-webkit-scrollbar {
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        .tab-nav::-webkit-scrollbar {
             display: none;
             width: 0;
             height: 0;
@@ -120,7 +129,11 @@
             color: var(--text-main);
             transition: transform 0.15s ease, border-color 0.2s ease;
         }
-        .theme-btn:hover { transform: translateY(-1px); border-color: var(--accent-blue); }
+
+        .theme-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--accent-blue);
+        }
 
         /* 11-Tab Navigation Bar */
         .tab-nav-wrap {
@@ -169,6 +182,7 @@
             background: rgba(255, 255, 255, 0.05);
             color: var(--text-main);
         }
+
         body.light-mode .tab-btn:hover {
             background: rgba(15, 23, 42, 0.05);
         }
@@ -185,6 +199,7 @@
             background: rgba(79, 172, 254, 0.07);
             color: var(--accent-blue);
         }
+
         .tab-btn.lab-tab.active {
             background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(56, 239, 125, 0.15));
             border-color: var(--accent-cyan);
@@ -197,12 +212,33 @@
             border-radius: 5px;
             font-weight: 700;
         }
-        .u1 { background: rgba(139, 124, 248, 0.2); color: #b4a9ff; }
-        .u2 { background: rgba(79, 172, 254, 0.2); color: #7cc4ff; }
-        .u3 { background: rgba(56, 239, 125, 0.2); color: #5ef296; }
-        body.light-mode .u1 { color: #5b47e0; }
-        body.light-mode .u2 { color: #0b6bcb; }
-        body.light-mode .u3 { color: #0f8a42; }
+
+        .u1 {
+            background: rgba(139, 124, 248, 0.2);
+            color: #b4a9ff;
+        }
+
+        .u2 {
+            background: rgba(79, 172, 254, 0.2);
+            color: #7cc4ff;
+        }
+
+        .u3 {
+            background: rgba(56, 239, 125, 0.2);
+            color: #5ef296;
+        }
+
+        body.light-mode .u1 {
+            color: #5b47e0;
+        }
+
+        body.light-mode .u2 {
+            color: #0b6bcb;
+        }
+
+        body.light-mode .u3 {
+            color: #0f8a42;
+        }
 
         /* Main Content */
         .main-container {
@@ -218,12 +254,25 @@
             padding: 0;
         }
 
-        .tab-panel { display: none; animation: fadeIn 0.22s ease; }
-        .tab-panel.active { display: block; }
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Chapter Layout */
@@ -241,7 +290,10 @@
         .chapter-hero::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; height: 3px;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
             background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue), var(--accent-cyan));
         }
 
@@ -291,7 +343,9 @@
             margin-bottom: 20px;
         }
 
-        .grid-2 .card { margin-bottom: 0; }
+        .grid-2 .card {
+            margin-bottom: 0;
+        }
 
         .card h3 {
             font-size: 1.08rem;
@@ -303,17 +357,24 @@
             color: var(--text-main);
         }
 
-        .card p, .card li {
+        .card p,
+        .card li {
             color: var(--text-dim);
             font-size: 0.93rem;
         }
 
-        .card ul, .card ol {
+        .card ul,
+        .card ol {
             padding-left: 20px;
         }
 
-        .card li { margin-bottom: 7px; }
-        .card li strong { color: var(--text-main); }
+        .card li {
+            margin-bottom: 7px;
+        }
+
+        .card li strong {
+            color: var(--text-main);
+        }
 
         .formula-box {
             background: rgba(255, 255, 255, 0.03);
@@ -324,6 +385,7 @@
             margin: 12px 0;
             overflow-x: auto;
         }
+
         body.light-mode .formula-box {
             background: #f8faff;
         }
@@ -343,17 +405,23 @@
             margin-top: 10px;
             font-size: 0.88rem;
         }
-        table.info-table th, table.info-table td {
+
+        table.info-table th,
+        table.info-table td {
             text-align: left;
             padding: 10px 12px;
             border-bottom: 1px solid var(--card-border);
         }
+
         table.info-table th {
             color: var(--text-main);
             font-weight: 700;
             background: rgba(255, 255, 255, 0.02);
         }
-        table.info-table td { color: var(--text-dim); }
+
+        table.info-table td {
+            color: var(--text-dim);
+        }
 
         /* Chapter Footer Nav */
         .chapter-footer {
@@ -378,10 +446,12 @@
             font-weight: 600;
             transition: all 0.18s ease;
         }
+
         .nav-pill-btn:hover {
             border-color: var(--accent-blue);
             transform: translateY(-1px);
         }
+
         .nav-pill-btn.primary {
             background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
             border: none;
@@ -391,11 +461,12 @@
         /* Iframe Lab Container */
         .lab-frame-wrap {
             width: 100%;
-            height: 100vh;
+            height: calc(100vh - var(--tab-nav-h, 52px));
             min-height: 600px;
             background: var(--bg-main);
             overflow: hidden;
         }
+
         .lab-frame {
             width: 100%;
             height: 100%;
@@ -404,18 +475,28 @@
         }
 
         @media (max-width: 768px) {
-            .grid-2 { grid-template-columns: 1fr; }
-            .chapter-hero { padding: 20px; }
-            .chapter-hero h2 { font-size: 1.38rem; }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-hero {
+                padding: 20px;
+            }
+
+            .chapter-hero h2 {
+                font-size: 1.38rem;
+            }
         }
     </style>
 </head>
+
 <body>
     <header class="portfolio-header">
         <div class="header-top">
             <div class="brand-block">
                 <h1>Integral Transforms — Semester Learning Portfolio</h1>
-                <div class="brand-sub">KLE Technological University &bull; Department of Mathematics &bull; Course Code: 26EMAB206/207/208/209 &bull; Sem III (2026–27)</div>
+                <div class="brand-sub">KLE Technological University &bull; Department of Mathematics &bull; Course Code:
+                    26EMAB206/207/208/209 &bull; Sem III (2026–27)</div>
             </div>
             <div class="header-meta">
                 <span class="meta-pill">4 Credits &bull; 45 Contact Hrs</span>
@@ -428,21 +509,27 @@
     <nav class="tab-nav-wrap" aria-label="Portfolio Chapters and Visualizations">
         <div class="tab-nav" id="tabNav">
             <!-- Unit 1 -->
-            <button class="tab-btn active" data-tab="tab-1"><span class="tab-badge u1">Ch 1</span> Why Transforms?</button>
+            <button class="tab-btn active" data-tab="tab-1"><span class="tab-badge u1">Ch 1</span> Why
+                Transforms?</button>
             <button class="tab-btn" data-tab="tab-2"><span class="tab-badge u1">Ch 2</span> Sine–Cosine FS</button>
             <button class="tab-btn" data-tab="tab-3"><span class="tab-badge u1">Ch 3</span> Complex Spinners</button>
-            <button class="tab-btn lab-tab" data-tab="tab-4"><span class="tab-badge u1">Lab 1</span> Fourier &amp; Epicycles</button>
+            <button class="tab-btn lab-tab" data-tab="tab-4"><span class="tab-badge u1">Lab 1</span> Fourier &amp;
+                Epicycles</button>
             <div class="tab-group-sep"></div>
             <!-- Unit 2 -->
             <button class="tab-btn" data-tab="tab-5"><span class="tab-badge u2">Ch 4</span> Laplace Transform</button>
-            <button class="tab-btn" data-tab="tab-6"><span class="tab-badge u2">Ch 5</span> 1st &amp; 2nd Order Circuits</button>
+            <button class="tab-btn" data-tab="tab-6"><span class="tab-badge u2">Ch 5</span> 1st &amp; 2nd Order
+                Circuits</button>
             <button class="tab-btn" data-tab="tab-7"><span class="tab-badge u2">Ch 6</span> Inverse Laplace</button>
-            <button class="tab-btn lab-tab" data-tab="tab-8"><span class="tab-badge u2">Lab 2</span> Car Suspension &amp; s-Plane</button>
+            <button class="tab-btn lab-tab" data-tab="tab-8"><span class="tab-badge u2">Lab 2</span> Car Suspension
+                &amp; s-Plane</button>
             <div class="tab-group-sep"></div>
             <!-- Unit 3 -->
             <button class="tab-btn" data-tab="tab-9"><span class="tab-badge u3">Ch 7</span> Fourier Transform</button>
-            <button class="tab-btn" data-tab="tab-10"><span class="tab-badge u3">Ch 8</span> Inverse FT &amp; Energy</button>
-            <button class="tab-btn lab-tab" data-tab="tab-11"><span class="tab-badge u3">Lab 3</span> Continuous Spectrum Lab</button>
+            <button class="tab-btn" data-tab="tab-10"><span class="tab-badge u3">Ch 8</span> Inverse FT &amp;
+                Energy</button>
+            <button class="tab-btn lab-tab" data-tab="tab-11"><span class="tab-badge u3">Lab 3</span> Continuous
+                Spectrum Lab</button>
         </div>
     </nav>
 
@@ -457,22 +544,36 @@
                     <span class="meta-pill">CO1 &bull; Bloom's L2</span>
                 </div>
                 <h2>Why Transforms? — Time vs. Frequency Perspectives</h2>
-                <p class="chapter-lead">An intuitive foundation explaining why engineers and mathematicians map physical signals from the time domain into frequency and complex-frequency domains.</p>
+                <p class="chapter-lead">An intuitive foundation explaining why engineers and mathematicians map physical
+                    signals from the time domain into frequency and complex-frequency domains.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 1</h3>
-                    <p>In this introductory chapter, I learnt that a <strong>signal</strong> is any physical quantity that varies with an independent variable such as time—spanning acoustic pressure waves, mechanical vibrations, and electrical voltages/currents. While time-domain plots show <em>when</em> events occur, they often obscure the underlying oscillatory structure of a signal.</p>
-                    <p style="margin-top:10px;">Integral transforms act as mathematical lenses that change our coordinate basis without losing information. By decomposing arbitrary waveforms into <strong>sinusoids</strong> and <strong>complex exponentials</strong>, linear time-invariant (LTI) differential equations become simple algebraic equations.</p>
+                    <p>In this introductory chapter, I learnt that a <strong>signal</strong> is any physical quantity
+                        that varies with an independent variable such as time—spanning acoustic pressure waves,
+                        mechanical vibrations, and electrical voltages/currents. While time-domain plots show
+                        <em>when</em> events occur, they often obscure the underlying oscillatory structure of a signal.
+                    </p>
+                    <p style="margin-top:10px;">Integral transforms act as mathematical lenses that change our
+                        coordinate basis without losing information. By decomposing arbitrary waveforms into
+                        <strong>sinusoids</strong> and <strong>complex exponentials</strong>, linear time-invariant
+                        (LTI) differential equations become simple algebraic equations.
+                    </p>
                 </div>
 
                 <div class="card">
                     <h3>Topic Learning Outcomes (TLOs)</h3>
                     <ul>
-                        <li><strong>Signal Classification:</strong> Distinguish continuous-time vs. discrete-time and periodic ($x(t+T)=x(t)$) vs. aperiodic signals across sound, motion, and electrical systems.</li>
-                        <li><strong>Need for Transforms:</strong> Explain why switching domains simplifies convolution, filtering, and differential equation analysis.</li>
-                        <li><strong>Dual Domain Sketches:</strong> Illustrate how a single sinusoid $A\cos(\omega_0 t + \phi)$ maps from an oscillating curve in time to discrete spectral lines at $\pm\omega_0$ in frequency.</li>
+                        <li><strong>Signal Classification:</strong> Distinguish continuous-time vs. discrete-time and
+                            periodic ($x(t+T)=x(t)$) vs. aperiodic signals across sound, motion, and electrical systems.
+                        </li>
+                        <li><strong>Need for Transforms:</strong> Explain why switching domains simplifies convolution,
+                            filtering, and differential equation analysis.</li>
+                        <li><strong>Dual Domain Sketches:</strong> Illustrate how a single sinusoid $A\cos(\omega_0 t +
+                            \phi)$ maps from an oscillating curve in time to discrete spectral lines at $\pm\omega_0$ in
+                            frequency.</li>
                     </ul>
                 </div>
             </div>
@@ -481,23 +582,45 @@
                 <h3>Fundamental Mathematical Building Blocks</h3>
                 <div class="formula-box">
                     <div class="formula-label">General Sinusoidal Signal &amp; Euler's Bridge</div>
-                    $$x(t) = A\cos(\omega_0 t + \phi) = \operatorname{Re}\left\{ A e^{j\phi} e^{j\omega_0 t} \right\}, \qquad \omega_0 = 2\pi f_0 = \frac{2\pi}{T_0}$$
+                    $$x(t) = A\cos(\omega_0 t + \phi) = \operatorname{Re}\left\{ A e^{j\phi} e^{j\omega_0 t} \right\},
+                    \qquad \omega_0 = 2\pi f_0 = \frac{2\pi}{T_0}$$
                 </div>
                 <table class="info-table">
                     <thead>
-                        <tr><th>Domain</th><th>Independent Variable</th><th>Primary Insight</th><th>Engineering Advantage</th></tr>
+                        <tr>
+                            <th>Domain</th>
+                            <th>Independent Variable</th>
+                            <th>Primary Insight</th>
+                            <th>Engineering Advantage</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>Time Domain</strong></td><td>$t$ (seconds)</td><td>Instantaneous amplitude, rise time, overshoot</td><td>Direct measurement via oscilloscope</td></tr>
-                        <tr><td><strong>Frequency Domain</strong></td><td>$\omega$ (rad/s) or $f$ (Hz)</td><td>Harmonic content, bandwidth, resonance</td><td>Separates overlapping signals &amp; simplifies filtering</td></tr>
-                        <tr><td><strong>$s$-Domain (Laplace)</strong></td><td>$s = \sigma + j\omega$</td><td>Decay/growth ($\sigma$) + oscillation ($\omega$)</td><td>Turns ODEs into algebra; reveals stability via poles</td></tr>
+                        <tr>
+                            <td><strong>Time Domain</strong></td>
+                            <td>$t$ (seconds)</td>
+                            <td>Instantaneous amplitude, rise time, overshoot</td>
+                            <td>Direct measurement via oscilloscope</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frequency Domain</strong></td>
+                            <td>$\omega$ (rad/s) or $f$ (Hz)</td>
+                            <td>Harmonic content, bandwidth, resonance</td>
+                            <td>Separates overlapping signals &amp; simplifies filtering</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$s$-Domain (Laplace)</strong></td>
+                            <td>$s = \sigma + j\omega$</td>
+                            <td>Decay/growth ($\sigma$) + oscillation ($\omega$)</td>
+                            <td>Turns ODEs into algebra; reveals stability via poles</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="chapter-footer">
                 <span></span>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-2')">Next: Ch 2 — Sine–Cosine Fourier Series &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-2')">Next: Ch 2 — Sine–Cosine Fourier
+                    Series &rarr;</button>
             </div>
         </section>
 
@@ -510,24 +633,37 @@
                     <span class="meta-pill">CO2 &bull; Bloom's L2–L3</span>
                 </div>
                 <h2>Fourier Series in Sine–Cosine Form — Building Feel</h2>
-                <p class="chapter-lead">Decomposing periodic waveforms into mutually orthogonal sine and cosine harmonics, exploiting symmetry, and analyzing convergence and Gibbs ringing.</p>
+                <p class="chapter-lead">Decomposing periodic waveforms into mutually orthogonal sine and cosine
+                    harmonics, exploiting symmetry, and analyzing convergence and Gibbs ringing.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 2</h3>
-                    <p>I learnt how any periodic signal satisfying the <strong>Dirichlet conditions</strong> (finite discontinuities, finite extrema, and absolute integrability over one period) can be synthesized as an infinite weighted sum of harmonically related sines and cosines. The <strong>orthogonality</strong> of $\{\cos(n\omega_0 t), \sin(n\omega_0 t)\}$ over $[0, T]$ allows each coefficient to be isolated independently via projection integrals.</p>
-                    <p style="margin-top:10px;">I also analyzed classic engineering waveforms—<strong>square waves, PWM pulse trains, sawtooth ramps, and triangle waves</strong>—and observed how jump discontinuities produce the <strong>Gibbs phenomenon</strong> ($\approx 8.95\%$ overshoot regardless of $N$).</p>
+                    <p>I learnt how any periodic signal satisfying the <strong>Dirichlet conditions</strong> (finite
+                        discontinuities, finite extrema, and absolute integrability over one period) can be synthesized
+                        as an infinite weighted sum of harmonically related sines and cosines. The
+                        <strong>orthogonality</strong> of $\{\cos(n\omega_0 t), \sin(n\omega_0 t)\}$ over $[0, T]$
+                        allows each coefficient to be isolated independently via projection integrals.
+                    </p>
+                    <p style="margin-top:10px;">I also analyzed classic engineering waveforms—<strong>square waves, PWM
+                            pulse trains, sawtooth ramps, and triangle waves</strong>—and observed how jump
+                        discontinuities produce the <strong>Gibbs phenomenon</strong> ($\approx 8.95\%$ overshoot
+                        regardless of $N$).</p>
                 </div>
 
                 <div class="card">
                     <h3>Symmetry Simplifications &amp; Spectral Decay</h3>
                     <ul>
                         <li><strong>Even Symmetry</strong> ($f(-t) = f(t)$): $b_n = 0$; only cosine terms remain.</li>
-                        <li><strong>Odd Symmetry</strong> ($f(-t) = -f(t)$): $a_0 = 0, a_n = 0$; only sine terms remain.</li>
-                        <li><strong>Half-Wave Symmetry</strong> ($f(t + T/2) = -f(t)$): All even harmonics vanish ($a_{2k} = b_{2k} = 0$).</li>
-                        <li><strong>Half-Range Expansions:</strong> Extending a non-periodic function on $[0, L]$ as even or odd over $[-L, L]$ yields pure cosine or pure sine series.</li>
-                        <li><strong>Decay Rate:</strong> Jump discontinuities decay as $\mathcal{O}(1/n)$, whereas continuous piecewise-linear signals (triangle) decay faster as $\mathcal{O}(1/n^2)$.</li>
+                        <li><strong>Odd Symmetry</strong> ($f(-t) = -f(t)$): $a_0 = 0, a_n = 0$; only sine terms remain.
+                        </li>
+                        <li><strong>Half-Wave Symmetry</strong> ($f(t + T/2) = -f(t)$): All even harmonics vanish
+                            ($a_{2k} = b_{2k} = 0$).</li>
+                        <li><strong>Half-Range Expansions:</strong> Extending a non-periodic function on $[0, L]$ as
+                            even or odd over $[-L, L]$ yields pure cosine or pure sine series.</li>
+                        <li><strong>Decay Rate:</strong> Jump discontinuities decay as $\mathcal{O}(1/n)$, whereas
+                            continuous piecewise-linear signals (triangle) decay faster as $\mathcal{O}(1/n^2)$.</li>
                     </ul>
                 </div>
             </div>
@@ -537,17 +673,20 @@
                 <div class="formula-box">
                     <div class="formula-label">Trigonometric Synthesis &amp; Analysis Equations</div>
                     $$f(t) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos(n\omega_0 t) + b_n \sin(n\omega_0 t) \right)$$
-                    $$a_0 = \frac{1}{T}\int_{0}^{T} f(t)\,dt, \quad a_n = \frac{2}{T}\int_{0}^{T} f(t)\cos(n\omega_0 t)\,dt, \quad b_n = \frac{2}{T}\int_{0}^{T} f(t)\sin(n\omega_0 t)\,dt$$
+                    $$a_0 = \frac{1}{T}\int_{0}^{T} f(t)\,dt, \quad a_n = \frac{2}{T}\int_{0}^{T} f(t)\cos(n\omega_0
+                    t)\,dt, \quad b_n = \frac{2}{T}\int_{0}^{T} f(t)\sin(n\omega_0 t)\,dt$$
                 </div>
                 <div class="formula-box">
                     <div class="formula-label">Parseval's Power Relation</div>
-                    $$P_{\text{avg}} = \frac{1}{T}\int_{0}^{T} |f(t)|^2\,dt = a_0^2 + \frac{1}{2}\sum_{n=1}^{\infty}\left(a_n^2 + b_n^2\right)$$
+                    $$P_{\text{avg}} = \frac{1}{T}\int_{0}^{T} |f(t)|^2\,dt = a_0^2 +
+                    \frac{1}{2}\sum_{n=1}^{\infty}\left(a_n^2 + b_n^2\right)$$
                 </div>
             </div>
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-1')">&larr; Prev: Ch 1</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-3')">Next: Ch 3 — Complex Spinners &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-3')">Next: Ch 3 — Complex Spinners
+                    &rarr;</button>
             </div>
         </section>
 
@@ -560,24 +699,36 @@
                     <span class="meta-pill">CO3 &bull; Bloom's L3</span>
                 </div>
                 <h2>Spinners — Fourier Series in Complex Exponential Form</h2>
-                <p class="chapter-lead">Unifying sine and cosine harmonics into counter-rotating complex phasors ("spinners") to reveal two-sided magnitude and phase spectra.</p>
+                <p class="chapter-lead">Unifying sine and cosine harmonics into counter-rotating complex phasors
+                    ("spinners") to reveal two-sided magnitude and phase spectra.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 3</h3>
-                    <p>Using Euler's identity, paired sine and cosine terms merge into complex exponentials $e^{jn\omega_0 t}$—geometrically visualized as <strong>rotating phasors (epicycles)</strong> spinning at integer multiples of the fundamental frequency $\omega_0$. For real-valued signals, positive and negative frequency components form <strong>conjugate symmetric pairs</strong> ($c_{-n} = c_n^*$), ensuring their imaginary parts cancel to yield a real waveform.</p>
-                    <p style="margin-top:10px;">I also learnt how operations in time—such as <strong>time-shifting, modulation (frequency shifting), time-scaling, and differentiation</strong>—map to clean algebraic operations on the complex coefficients $c_n$.</p>
+                    <p>Using Euler's identity, paired sine and cosine terms merge into complex exponentials
+                        $e^{jn\omega_0 t}$—geometrically visualized as <strong>rotating phasors (epicycles)</strong>
+                        spinning at integer multiples of the fundamental frequency $\omega_0$. For real-valued signals,
+                        positive and negative frequency components form <strong>conjugate symmetric pairs</strong>
+                        ($c_{-n} = c_n^*$), ensuring their imaginary parts cancel to yield a real waveform.</p>
+                    <p style="margin-top:10px;">I also learnt how operations in time—such as <strong>time-shifting,
+                            modulation (frequency shifting), time-scaling, and differentiation</strong>—map to clean
+                        algebraic operations on the complex coefficients $c_n$.</p>
                 </div>
 
                 <div class="card">
                     <h3>Key Properties &amp; Spectral Interpretation</h3>
                     <ul>
-                        <li><strong>Linearity:</strong> $\alpha x(t) + \beta y(t) \leftrightarrow \alpha c_n^{(x)} + \beta c_n^{(y)}$.</li>
-                        <li><strong>Time Shifting:</strong> $x(t - t_0) \leftrightarrow c_n e^{-jn\omega_0 t_0}$ (magnitude $|c_n|$ unchanged; linear phase shift).</li>
-                        <li><strong>Frequency Shifting (Modulation):</strong> $x(t)e^{jk\omega_0 t} \leftrightarrow c_{n-k}$ (shifts spectrum by $k$ harmonics).</li>
-                        <li><strong>Time Differentiation:</strong> $\frac{dx}{dt} \leftrightarrow (jn\omega_0)c_n$ (amplifies high-frequency harmonics).</li>
-                        <li><strong>Two-Sided Spectra:</strong> Plotting $|c_n|$ (even) and $\angle c_n$ (odd) vs. $n\omega_0$ gives complete harmonic power and phase information.</li>
+                        <li><strong>Linearity:</strong> $\alpha x(t) + \beta y(t) \leftrightarrow \alpha c_n^{(x)} +
+                            \beta c_n^{(y)}$.</li>
+                        <li><strong>Time Shifting:</strong> $x(t - t_0) \leftrightarrow c_n e^{-jn\omega_0 t_0}$
+                            (magnitude $|c_n|$ unchanged; linear phase shift).</li>
+                        <li><strong>Frequency Shifting (Modulation):</strong> $x(t)e^{jk\omega_0 t} \leftrightarrow
+                            c_{n-k}$ (shifts spectrum by $k$ harmonics).</li>
+                        <li><strong>Time Differentiation:</strong> $\frac{dx}{dt} \leftrightarrow (jn\omega_0)c_n$
+                            (amplifies high-frequency harmonics).</li>
+                        <li><strong>Two-Sided Spectra:</strong> Plotting $|c_n|$ (even) and $\angle c_n$ (odd) vs.
+                            $n\omega_0$ gives complete harmonic power and phase information.</li>
                     </ul>
                 </div>
             </div>
@@ -586,8 +737,10 @@
                 <h3>Complex Exponential Form &amp; Equivalence</h3>
                 <div class="formula-box">
                     <div class="formula-label">Complex Synthesis, Analysis &amp; Trigonometric Bridge</div>
-                    $$x(t) = \sum_{n=-\infty}^{\infty} c_n e^{jn\omega_0 t}, \qquad c_n = \frac{1}{T}\int_{0}^{T} x(t)e^{-jn\omega_0 t}\,dt$$
-                    $$c_0 = a_0, \qquad c_n = \frac{a_n - j b_n}{2}, \qquad c_{-n} = c_n^* = \frac{a_n + j b_n}{2} \quad (n \ge 1)$$
+                    $$x(t) = \sum_{n=-\infty}^{\infty} c_n e^{jn\omega_0 t}, \qquad c_n = \frac{1}{T}\int_{0}^{T}
+                    x(t)e^{-jn\omega_0 t}\,dt$$
+                    $$c_0 = a_0, \qquad c_n = \frac{a_n - j b_n}{2}, \qquad c_{-n} = c_n^* = \frac{a_n + j b_n}{2} \quad
+                    (n \ge 1)$$
                 </div>
                 <div class="formula-box">
                     <div class="formula-label">Parseval's Theorem (Complex Form)</div>
@@ -597,14 +750,16 @@
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-2')">&larr; Prev: Ch 2</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-4')">Launch Unit 1 Lab: Fourier &amp; Epicycles &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-4')">Launch Unit 1 Lab: Fourier &amp;
+                    Epicycles &rarr;</button>
             </div>
         </section>
 
         <!-- ==================== TAB 4: UNIT 1 VISUALIZATION ==================== -->
         <section class="tab-panel" id="tab-4">
             <div class="lab-frame-wrap">
-                <iframe class="lab-frame" data-src="unit1-fourier.html" title="Unit 1: Fourier Series and Epicycles Interactive Laboratory"></iframe>
+                <iframe class="lab-frame" data-src="unit1-fourier.html"
+                    title="Unit 1: Fourier Series and Epicycles Interactive Laboratory"></iframe>
             </div>
         </section>
 
@@ -617,24 +772,37 @@
                     <span class="meta-pill">CO4 &bull; Bloom's L2–L3</span>
                 </div>
                 <h2>Laplace Transform &amp; the $s$-Plane</h2>
-                <p class="chapter-lead">Extending frequency analysis to growing, decaying, and transient signals via the complex variable $s = \sigma + j\omega$, poles, zeros, and Region of Convergence (ROC).</p>
+                <p class="chapter-lead">Extending frequency analysis to growing, decaying, and transient signals via the
+                    complex variable $s = \sigma + j\omega$, poles, zeros, and Region of Convergence (ROC).</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 4</h3>
-                    <p>Unlike the Fourier Transform, which only converges for well-behaved/decaying signals along the $j\omega$ axis, the <strong>Laplace Transform</strong> introduces an exponential damping probe $e^{-\sigma t}$ inside $e^{-st} = e^{-\sigma t}e^{-j\omega t}$. This allows analysis of unstable or exponentially growing signals and naturally incorporates initial conditions.</p>
-                    <p style="margin-top:10px;">Representing a rational transfer function $H(s) = \frac{N(s)}{D(s)}$ in the <strong>$s$-plane</strong> reveals system behavior at a glance: <strong>poles</strong> (roots of $D(s)=0$) govern natural modes and stability, while <strong>zeros</strong> (roots of $N(s)=0$) shape frequency selectivity.</p>
+                    <p>Unlike the Fourier Transform, which only converges for well-behaved/decaying signals along the
+                        $j\omega$ axis, the <strong>Laplace Transform</strong> introduces an exponential damping probe
+                        $e^{-\sigma t}$ inside $e^{-st} = e^{-\sigma t}e^{-j\omega t}$. This allows analysis of unstable
+                        or exponentially growing signals and naturally incorporates initial conditions.</p>
+                    <p style="margin-top:10px;">Representing a rational transfer function $H(s) = \frac{N(s)}{D(s)}$ in
+                        the <strong>$s$-plane</strong> reveals system behavior at a glance: <strong>poles</strong>
+                        (roots of $D(s)=0$) govern natural modes and stability, while <strong>zeros</strong> (roots of
+                        $N(s)=0$) shape frequency selectivity.</p>
                 </div>
 
                 <div class="card">
                     <h3>Poles, Zeros &amp; Stability Rules</h3>
                     <ul>
-                        <li><strong>Left-Half Plane ($\operatorname{Re}(s) = \sigma &lt; 0$):</strong> Exponentially decaying modes $\Rightarrow$ <strong>BIBO Stable</strong> causal system.</li>
-                        <li><strong>Imaginary Axis ($\sigma = 0$):</strong> Simple poles yield sustained oscillation $\Rightarrow$ <strong>Marginally Stable</strong>.</li>
-                        <li><strong>Right-Half Plane ($\sigma &gt; 0$):</strong> Exponentially growing modes $\Rightarrow$ <strong>Unstable</strong>.</li>
-                        <li><strong>Region of Convergence (ROC):</strong> Set of $s$ values where the integral converges; for causal systems, ROC lies to the right of the rightmost pole ($\sigma &gt; \sigma_{\max}$).</li>
-                        <li><strong>Initial &amp; Final Value Theorems:</strong> $f(0^+) = \lim_{s\to\infty} sF(s)$ and $f(\infty) = \lim_{s\to 0} sF(s)$ (when poles of $sF(s)$ are in LHP).</li>
+                        <li><strong>Left-Half Plane ($\operatorname{Re}(s) = \sigma &lt; 0$):</strong> Exponentially
+                            decaying modes $\Rightarrow$ <strong>BIBO Stable</strong> causal system.</li>
+                        <li><strong>Imaginary Axis ($\sigma = 0$):</strong> Simple poles yield sustained oscillation
+                            $\Rightarrow$ <strong>Marginally Stable</strong>.</li>
+                        <li><strong>Right-Half Plane ($\sigma &gt; 0$):</strong> Exponentially growing modes
+                            $\Rightarrow$ <strong>Unstable</strong>.</li>
+                        <li><strong>Region of Convergence (ROC):</strong> Set of $s$ values where the integral
+                            converges; for causal systems, ROC lies to the right of the rightmost pole ($\sigma &gt;
+                            \sigma_{\max}$).</li>
+                        <li><strong>Initial &amp; Final Value Theorems:</strong> $f(0^+) = \lim_{s\to\infty} sF(s)$ and
+                            $f(\infty) = \lim_{s\to 0} sF(s)$ (when poles of $sF(s)$ are in LHP).</li>
                     </ul>
                 </div>
             </div>
@@ -643,25 +811,57 @@
                 <h3>Unilateral Laplace Transform &amp; Standard Pairs</h3>
                 <div class="formula-box">
                     <div class="formula-label">Definition &amp; Key Operational Properties</div>
-                    $$F(s) = \mathcal{L}\{f(t)\} = \int_{0^-}^{\infty} f(t)e^{-st}\,dt, \qquad \mathcal{L}\{f'(t)\} = sF(s) - f(0^-), \qquad \mathcal{L}\{f(t-a)u(t-a)\} = e^{-as}F(s)$$
+                    $$F(s) = \mathcal{L}\{f(t)\} = \int_{0^-}^{\infty} f(t)e^{-st}\,dt, \qquad \mathcal{L}\{f'(t)\} =
+                    sF(s) - f(0^-), \qquad \mathcal{L}\{f(t-a)u(t-a)\} = e^{-as}F(s)$$
                 </div>
                 <table class="info-table">
                     <thead>
-                        <tr><th>Time Signal $f(t)$ ($t \ge 0$)</th><th>Laplace Transform $F(s)$</th><th>Pole Location(s)</th><th>ROC</th></tr>
+                        <tr>
+                            <th>Time Signal $f(t)$ ($t \ge 0$)</th>
+                            <th>Laplace Transform $F(s)$</th>
+                            <th>Pole Location(s)</th>
+                            <th>ROC</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td>$\delta(t)$ (Unit Impulse)</td><td>$1$</td><td>None</td><td>All $s \in \mathbb{C}$</td></tr>
-                        <tr><td>$u(t)$ (Unit Step)</td><td>$\dfrac{1}{s}$</td><td>$s = 0$</td><td>$\operatorname{Re}(s) &gt; 0$</td></tr>
-                        <tr><td>$e^{-at}u(t)$</td><td>$\dfrac{1}{s+a}$</td><td>$s = -a$</td><td>$\operatorname{Re}(s) &gt; -a$</td></tr>
-                        <tr><td>$t^n u(t)$</td><td>$\dfrac{n!}{s^{n+1}}$</td><td>$s = 0$ (order $n+1$)</td><td>$\operatorname{Re}(s) &gt; 0$</td></tr>
-                        <tr><td>$e^{-at}\sin(\omega_0 t)u(t)$</td><td>$\dfrac{\omega_0}{(s+a)^2 + \omega_0^2}$</td><td>$s = -a \pm j\omega_0$</td><td>$\operatorname{Re}(s) &gt; -a$</td></tr>
+                        <tr>
+                            <td>$\delta(t)$ (Unit Impulse)</td>
+                            <td>$1$</td>
+                            <td>None</td>
+                            <td>All $s \in \mathbb{C}$</td>
+                        </tr>
+                        <tr>
+                            <td>$u(t)$ (Unit Step)</td>
+                            <td>$\dfrac{1}{s}$</td>
+                            <td>$s = 0$</td>
+                            <td>$\operatorname{Re}(s) &gt; 0$</td>
+                        </tr>
+                        <tr>
+                            <td>$e^{-at}u(t)$</td>
+                            <td>$\dfrac{1}{s+a}$</td>
+                            <td>$s = -a$</td>
+                            <td>$\operatorname{Re}(s) &gt; -a$</td>
+                        </tr>
+                        <tr>
+                            <td>$t^n u(t)$</td>
+                            <td>$\dfrac{n!}{s^{n+1}}$</td>
+                            <td>$s = 0$ (order $n+1$)</td>
+                            <td>$\operatorname{Re}(s) &gt; 0$</td>
+                        </tr>
+                        <tr>
+                            <td>$e^{-at}\sin(\omega_0 t)u(t)$</td>
+                            <td>$\dfrac{\omega_0}{(s+a)^2 + \omega_0^2}$</td>
+                            <td>$s = -a \pm j\omega_0$</td>
+                            <td>$\operatorname{Re}(s) &gt; -a$</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-4')">&larr; Prev: Lab 1</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-6')">Next: Ch 5 — 1st &amp; 2nd Order Circuits &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-6')">Next: Ch 5 — 1st &amp; 2nd Order
+                    Circuits &rarr;</button>
             </div>
         </section>
 
@@ -674,23 +874,38 @@
                     <span class="meta-pill">CO5 &bull; Bloom's L2–L3</span>
                 </div>
                 <h2>First and Second Order Circuits &amp; Mechanical Analogies</h2>
-                <p class="chapter-lead">Analyzing RC, RL, and RLC transient responses using time constants, damping ratio $\zeta$, natural frequency $\omega_n$, and car suspension analogies.</p>
+                <p class="chapter-lead">Analyzing RC, RL, and RLC transient responses using time constants, damping
+                    ratio $\zeta$, natural frequency $\omega_n$, and car suspension analogies.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 5</h3>
-                    <p>First-order <strong>RC</strong> ($\tau = RC$) and <strong>RL</strong> ($\tau = L/R$) circuits exhibit single-pole exponential transients $e^{-t/\tau}$ with a pole at $s = -1/\tau$. Larger $|\sigma|$ means a smaller $\tau$ and faster settling ($T_s \approx 4\tau$ for $2\%$).</p>
-                    <p style="margin-top:10px;">Second-order <strong>RLC circuits</strong> map directly to <strong>mass–spring–damper mechanical systems</strong> (such as a car tire &amp; suspension): resistance $R \leftrightarrow$ damping $c$, inductance $L \leftrightarrow$ mass $m$, and inverse capacitance $1/C \leftrightarrow$ spring stiffness $k$. Their transient character is completely governed by the <strong>damping ratio $\zeta$</strong> and <strong>natural frequency $\omega_n$</strong>.</p>
+                    <p>First-order <strong>RC</strong> ($\tau = RC$) and <strong>RL</strong> ($\tau = L/R$) circuits
+                        exhibit single-pole exponential transients $e^{-t/\tau}$ with a pole at $s = -1/\tau$. Larger
+                        $|\sigma|$ means a smaller $\tau$ and faster settling ($T_s \approx 4\tau$ for $2\%$).</p>
+                    <p style="margin-top:10px;">Second-order <strong>RLC circuits</strong> map directly to
+                        <strong>mass–spring–damper mechanical systems</strong> (such as a car tire &amp; suspension):
+                        resistance $R \leftrightarrow$ damping $c$, inductance $L \leftrightarrow$ mass $m$, and inverse
+                        capacitance $1/C \leftrightarrow$ spring stiffness $k$. Their transient character is completely
+                        governed by the <strong>damping ratio $\zeta$</strong> and <strong>natural frequency
+                            $\omega_n$</strong>.
+                    </p>
                 </div>
 
                 <div class="card">
                     <h3>Damping Regimes &amp; $s$-Plane Pole Geometry</h3>
                     <ul>
-                        <li><strong>Underdamped ($0 &lt; \zeta &lt; 1$):</strong> Complex conjugate poles $s = -\zeta\omega_n \pm j\omega_n\sqrt{1-\zeta^2}$. Fast rise with decaying oscillations (sporty/bouncy suspension).</li>
-                        <li><strong>Critically Damped ($\zeta = 1$):</strong> Repeated real pole $s = -\omega_n$. Fastest possible return to equilibrium without overshoot (ideal comfort/handling balance).</li>
-                        <li><strong>Overdamped ($\zeta &gt; 1$):</strong> Two distinct negative real poles. Sluggish, non-oscillatory return (stiffly damped).</li>
-                        <li><strong>Undamped ($\zeta = 0$):</strong> Purely imaginary poles $s = \pm j\omega_n$. Perpetual oscillation.</li>
+                        <li><strong>Underdamped ($0 &lt; \zeta &lt; 1$):</strong> Complex conjugate poles $s =
+                            -\zeta\omega_n \pm j\omega_n\sqrt{1-\zeta^2}$. Fast rise with decaying oscillations
+                            (sporty/bouncy suspension).</li>
+                        <li><strong>Critically Damped ($\zeta = 1$):</strong> Repeated real pole $s = -\omega_n$.
+                            Fastest possible return to equilibrium without overshoot (ideal comfort/handling balance).
+                        </li>
+                        <li><strong>Overdamped ($\zeta &gt; 1$):</strong> Two distinct negative real poles. Sluggish,
+                            non-oscillatory return (stiffly damped).</li>
+                        <li><strong>Undamped ($\zeta = 0$):</strong> Purely imaginary poles $s = \pm j\omega_n$.
+                            Perpetual oscillation.</li>
                     </ul>
                 </div>
             </div>
@@ -699,24 +914,46 @@
                 <h3>Governing Equations &amp; Electrical–Mechanical Analogy</h3>
                 <div class="formula-box">
                     <div class="formula-label">Standard Second-Order Characteristic Equation</div>
-                    $$s^2 + 2\zeta\omega_n s + \omega_n^2 = 0, \qquad \omega_n = \frac{1}{\sqrt{LC}} = \sqrt{\frac{k}{m}}, \qquad \zeta = \frac{R}{2}\sqrt{\frac{C}{L}} = \frac{c}{2\sqrt{mk}}$$
+                    $$s^2 + 2\zeta\omega_n s + \omega_n^2 = 0, \qquad \omega_n = \frac{1}{\sqrt{LC}} =
+                    \sqrt{\frac{k}{m}}, \qquad \zeta = \frac{R}{2}\sqrt{\frac{C}{L}} = \frac{c}{2\sqrt{mk}}$$
                 </div>
                 <table class="info-table">
                     <thead>
-                        <tr><th>Physical Quantity</th><th>Series RLC Circuit</th><th>Car Suspension (Mass–Spring–Damper)</th></tr>
+                        <tr>
+                            <th>Physical Quantity</th>
+                            <th>Series RLC Circuit</th>
+                            <th>Car Suspension (Mass–Spring–Damper)</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Inertia / Energy Storage (Kinetic)</td><td>Inductance $L$ (H)</td><td>Sprung Mass $m$ (kg)</td></tr>
-                        <tr><td>Dissipation (Damping)</td><td>Resistance $R$ ($\Omega$)</td><td>Shock Absorber Damping $c$ (N&middot;s/m)</td></tr>
-                        <tr><td>Restoring Storage (Potential)</td><td>Elastance $1/C$ ($\text{F}^{-1}$)</td><td>Coil Spring Stiffness $k$ (N/m)</td></tr>
-                        <tr><td>Time Constant (1st Order)</td><td>$\tau = RC$ or $\tau = L/R$</td><td>$\tau = c/k$ (massless damper)</td></tr>
+                        <tr>
+                            <td>Inertia / Energy Storage (Kinetic)</td>
+                            <td>Inductance $L$ (H)</td>
+                            <td>Sprung Mass $m$ (kg)</td>
+                        </tr>
+                        <tr>
+                            <td>Dissipation (Damping)</td>
+                            <td>Resistance $R$ ($\Omega$)</td>
+                            <td>Shock Absorber Damping $c$ (N&middot;s/m)</td>
+                        </tr>
+                        <tr>
+                            <td>Restoring Storage (Potential)</td>
+                            <td>Elastance $1/C$ ($\text{F}^{-1}$)</td>
+                            <td>Coil Spring Stiffness $k$ (N/m)</td>
+                        </tr>
+                        <tr>
+                            <td>Time Constant (1st Order)</td>
+                            <td>$\tau = RC$ or $\tau = L/R$</td>
+                            <td>$\tau = c/k$ (massless damper)</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-5')">&larr; Prev: Ch 4</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-7')">Next: Ch 6 — Inverse Laplace Transform &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-7')">Next: Ch 6 — Inverse Laplace Transform
+                    &rarr;</button>
             </div>
         </section>
 
@@ -729,23 +966,35 @@
                     <span class="meta-pill">CO6 &bull; Bloom's L3</span>
                 </div>
                 <h2>Inverse Laplace Transform &amp; System Transfer Functions</h2>
-                <p class="chapter-lead">Returning from the algebraic $s$-domain to exact time-domain waveforms using partial-fraction expansion, residues, and frequency response $H(j\omega)$.</p>
+                <p class="chapter-lead">Returning from the algebraic $s$-domain to exact time-domain waveforms using
+                    partial-fraction expansion, residues, and frequency response $H(j\omega)$.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 6</h3>
-                    <p>Solving an LTI system in the Laplace domain produces a rational output $Y(s) = H(s)X(s) + \text{ICs}$. The <strong>Inverse Laplace Transform</strong> converts $Y(s)$ back into physical time-domain behavior $y(t)$, separating the <strong>transient response</strong> (due to system poles) from the <strong>steady-state response</strong> (due to input poles).</p>
-                    <p style="margin-top:10px;">By decomposing proper rational functions via <strong>partial-fraction expansion (PFE)</strong> and the <strong>Heaviside cover-up / residue method</strong>, any complex rational expression reduces to elementary lookup terms.</p>
+                    <p>Solving an LTI system in the Laplace domain produces a rational output $Y(s) = H(s)X(s) +
+                        \text{ICs}$. The <strong>Inverse Laplace Transform</strong> converts $Y(s)$ back into physical
+                        time-domain behavior $y(t)$, separating the <strong>transient response</strong> (due to system
+                        poles) from the <strong>steady-state response</strong> (due to input poles).</p>
+                    <p style="margin-top:10px;">By decomposing proper rational functions via <strong>partial-fraction
+                            expansion (PFE)</strong> and the <strong>Heaviside cover-up / residue method</strong>, any
+                        complex rational expression reduces to elementary lookup terms.</p>
                 </div>
 
                 <div class="card">
                     <h3>Pole Types &amp; Time-Domain Signatures</h3>
                     <ul>
-                        <li><strong>Distinct Real Poles</strong> $\dfrac{A}{s+a}$: Pure exponential decay $A e^{-at}u(t)$.</li>
-                        <li><strong>Repeated Real Poles</strong> $\dfrac{A}{(s+a)^k}$: Polynomial-weighted decay $A\dfrac{t^{k-1}}{(k-1)!}e^{-at}u(t)$.</li>
-                        <li><strong>Complex Quadratic Poles</strong> $\dfrac{Bs+C}{(s+\alpha)^2 + \omega_d^2}$: Damped sinusoid $e^{-\alpha t}[c_1\cos(\omega_d t) + c_2\sin(\omega_d t)]u(t)$ via completing the square.</li>
-                        <li><strong>Transfer Function &amp; Frequency Response:</strong> Setting $s = j\omega$ in $H(s)$ yields the sinusoidal steady-state magnitude $|H(j\omega)|$ and phase $\angle H(j\omega)$ (Bode response).</li>
+                        <li><strong>Distinct Real Poles</strong> $\dfrac{A}{s+a}$: Pure exponential decay $A
+                            e^{-at}u(t)$.</li>
+                        <li><strong>Repeated Real Poles</strong> $\dfrac{A}{(s+a)^k}$: Polynomial-weighted decay
+                            $A\dfrac{t^{k-1}}{(k-1)!}e^{-at}u(t)$.</li>
+                        <li><strong>Complex Quadratic Poles</strong> $\dfrac{Bs+C}{(s+\alpha)^2 + \omega_d^2}$: Damped
+                            sinusoid $e^{-\alpha t}[c_1\cos(\omega_d t) + c_2\sin(\omega_d t)]u(t)$ via completing the
+                            square.</li>
+                        <li><strong>Transfer Function &amp; Frequency Response:</strong> Setting $s = j\omega$ in $H(s)$
+                            yields the sinusoidal steady-state magnitude $|H(j\omega)|$ and phase $\angle H(j\omega)$
+                            (Bode response).</li>
                     </ul>
                 </div>
             </div>
@@ -754,21 +1003,25 @@
                 <h3>Partial-Fraction Expansion &amp; Convolution</h3>
                 <div class="formula-box">
                     <div class="formula-label">Transfer Function &amp; Residue Inversion</div>
-                    $$H(s) = \frac{Y(s)}{X(s)} = \mathcal{L}\{h(t)\}, \qquad y(t) = (h * x)(t) = \mathcal{L}^{-1}\{H(s)X(s)\}$$
-                    $$F(s) = \sum_{i} \frac{k_i}{s - p_i}, \qquad k_i = \lim_{s \to p_i}(s - p_i)F(s) \implies f(t) = \sum_i k_i e^{p_i t}u(t)$$
+                    $$H(s) = \frac{Y(s)}{X(s)} = \mathcal{L}\{h(t)\}, \qquad y(t) = (h * x)(t) =
+                    \mathcal{L}^{-1}\{H(s)X(s)\}$$
+                    $$F(s) = \sum_{i} \frac{k_i}{s - p_i}, \qquad k_i = \lim_{s \to p_i}(s - p_i)F(s) \implies f(t) =
+                    \sum_i k_i e^{p_i t}u(t)$$
                 </div>
             </div>
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-6')">&larr; Prev: Ch 5</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-8')">Launch Unit 2 Lab: Car Suspension &amp; s-Plane &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-8')">Launch Unit 2 Lab: Car Suspension
+                    &amp; s-Plane &rarr;</button>
             </div>
         </section>
 
         <!-- ==================== TAB 8: UNIT 2 VISUALIZATION ==================== -->
         <section class="tab-panel" id="tab-8">
             <div class="lab-frame-wrap">
-                <iframe class="lab-frame" data-src="unit2-suspension.html" title="Unit 2: Car Suspension and s-Plane Dynamics Laboratory"></iframe>
+                <iframe class="lab-frame" data-src="unit2-suspension.html"
+                    title="Unit 2: Car Suspension and s-Plane Dynamics Laboratory"></iframe>
             </div>
         </section>
 
@@ -781,22 +1034,35 @@
                     <span class="meta-pill">CO7 &bull; Bloom's L2–L3</span>
                 </div>
                 <h2>Fourier Transform: From Series to Continuous Spectrum</h2>
-                <p class="chapter-lead">Extending Fourier analysis from periodic line spectra to aperiodic signals with continuous magnitude and phase spectra.</p>
+                <p class="chapter-lead">Extending Fourier analysis from periodic line spectra to aperiodic signals with
+                    continuous magnitude and phase spectra.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 7</h3>
-                    <p>When a periodic signal's period $T \to \infty$, the fundamental frequency spacing $\Delta\omega = 2\pi/T \to d\omega \to 0$. The discrete harmonic lines of Fourier Series merge into a <strong>continuous spectral density $X(\omega)$</strong>—the <strong>Fourier Transform</strong>.</p>
-                    <p style="margin-top:10px;">This bridges discrete harmonics to real-world aperiodic transients, pulses, and communication waveforms. Key operational properties—<strong>time-scaling, time-shifting, modulation, convolution, and time–frequency duality</strong>—govern bandwidth and system filtering.</p>
+                    <p>When a periodic signal's period $T \to \infty$, the fundamental frequency spacing $\Delta\omega =
+                        2\pi/T \to d\omega \to 0$. The discrete harmonic lines of Fourier Series merge into a
+                        <strong>continuous spectral density $X(\omega)$</strong>—the <strong>Fourier Transform</strong>.
+                    </p>
+                    <p style="margin-top:10px;">This bridges discrete harmonics to real-world aperiodic transients,
+                        pulses, and communication waveforms. Key operational properties—<strong>time-scaling,
+                            time-shifting, modulation, convolution, and time–frequency duality</strong>—govern bandwidth
+                        and system filtering.</p>
                 </div>
 
                 <div class="card">
                     <h3>Core Properties &amp; Time–Frequency Duality</h3>
                     <ul>
-                        <li><strong>Time–Frequency Duality:</strong> Compressing a pulse in time ($x(at), |a|&gt;1$) <em>expands</em> its frequency spectrum ($\frac{1}{|a|}X(\omega/a)$)—shorter pulses require wider bandwidth.</li>
-                        <li><strong>Time Shifting:</strong> $x(t-t_0) \leftrightarrow e^{-j\omega t_0}X(\omega)$ (magnitude unchanged, linear phase delay).</li>
-                        <li><strong>Modulation:</strong> $x(t)\cos(\omega_0 t) \leftrightarrow \frac{1}{2}[X(\omega-\omega_0) + X(\omega+\omega_0)]$ (shifts baseband spectrum to carrier $\pm\omega_0$).</li>
+                        <li><strong>Time–Frequency Duality:</strong> Compressing a pulse in time ($x(at), |a|&gt;1$)
+                            <em>expands</em> its frequency spectrum ($\frac{1}{|a|}X(\omega/a)$)—shorter pulses require
+                            wider bandwidth.
+                        </li>
+                        <li><strong>Time Shifting:</strong> $x(t-t_0) \leftrightarrow e^{-j\omega t_0}X(\omega)$
+                            (magnitude unchanged, linear phase delay).</li>
+                        <li><strong>Modulation:</strong> $x(t)\cos(\omega_0 t) \leftrightarrow
+                            \frac{1}{2}[X(\omega-\omega_0) + X(\omega+\omega_0)]$ (shifts baseband spectrum to carrier
+                            $\pm\omega_0$).</li>
                         <li><strong>Convolution Theorem:</strong> $(x * h)(t) \leftrightarrow X(\omega)H(\omega)$.</li>
                     </ul>
                 </div>
@@ -806,24 +1072,47 @@
                 <h3>Continuous Fourier Transform Pair &amp; Standard Signals</h3>
                 <div class="formula-box">
                     <div class="formula-label">Analysis &amp; Synthesis Integrals</div>
-                    $$X(\omega) = \int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt, \qquad x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)e^{j\omega t}\,d\omega$$
+                    $$X(\omega) = \int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt, \qquad x(t) =
+                    \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)e^{j\omega t}\,d\omega$$
                 </div>
                 <table class="info-table">
                     <thead>
-                        <tr><th>Aperiodic Signal $x(t)$</th><th>Fourier Transform $X(\omega)$</th><th>Spectral Shape</th></tr>
+                        <tr>
+                            <th>Aperiodic Signal $x(t)$</th>
+                            <th>Fourier Transform $X(\omega)$</th>
+                            <th>Spectral Shape</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td>$\text{rect}(t/\tau)$ (Pulse of width $\tau$)</td><td>$\tau\,\text{sinc}\!\left(\dfrac{\omega\tau}{2\pi}\right) = \dfrac{2\sin(\omega\tau/2)}{\omega}$</td><td>Main lobe width $4\pi/\tau$</td></tr>
-                        <tr><td>$e^{-at}u(t)$ ($a &gt; 0$)</td><td>$\dfrac{1}{a + j\omega}$</td><td>Low-pass magnitude, $\angle = -\arctan(\omega/a)$</td></tr>
-                        <tr><td>$e^{-a|t|}$ ($a &gt; 0$)</td><td>$\dfrac{2a}{a^2 + \omega^2}$</td><td>Real, even Lorentzian spectrum</td></tr>
-                        <tr><td>$\delta(t)$ / $1$</td><td>$1$ / $2\pi\delta(\omega)$</td><td>Flat white spectrum / DC impulse</td></tr>
+                        <tr>
+                            <td>$\text{rect}(t/\tau)$ (Pulse of width $\tau$)</td>
+                            <td>$\tau\,\text{sinc}\!\left(\dfrac{\omega\tau}{2\pi}\right) =
+                                \dfrac{2\sin(\omega\tau/2)}{\omega}$</td>
+                            <td>Main lobe width $4\pi/\tau$</td>
+                        </tr>
+                        <tr>
+                            <td>$e^{-at}u(t)$ ($a &gt; 0$)</td>
+                            <td>$\dfrac{1}{a + j\omega}$</td>
+                            <td>Low-pass magnitude, $\angle = -\arctan(\omega/a)$</td>
+                        </tr>
+                        <tr>
+                            <td>$e^{-a|t|}$ ($a &gt; 0$)</td>
+                            <td>$\dfrac{2a}{a^2 + \omega^2}$</td>
+                            <td>Real, even Lorentzian spectrum</td>
+                        </tr>
+                        <tr>
+                            <td>$\delta(t)$ / $1$</td>
+                            <td>$1$ / $2\pi\delta(\omega)$</td>
+                            <td>Flat white spectrum / DC impulse</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-8')">&larr; Prev: Lab 2</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-10')">Next: Ch 8 — Inverse FT &amp; Energy View &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-10')">Next: Ch 8 — Inverse FT &amp; Energy
+                    View &rarr;</button>
             </div>
         </section>
 
@@ -836,23 +1125,34 @@
                     <span class="meta-pill">CO7 &bull; Bloom's L2–L3</span>
                 </div>
                 <h2>Inverse Fourier Transform &amp; Energy View</h2>
-                <p class="chapter-lead">Reconstructing signals from magnitude and phase spectra, analyzing Parseval's energy conservation, and distinguishing energy vs. power signals.</p>
+                <p class="chapter-lead">Reconstructing signals from magnitude and phase spectra, analyzing Parseval's
+                    energy conservation, and distinguishing energy vs. power signals.</p>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3>What I Learnt in Chapter 8</h3>
-                    <p>Reconstructing a signal via the <strong>Inverse Fourier Transform</strong> requires both $|X(\omega)|$ (how much energy exists at each frequency) and $\angle X(\omega)$ (how frequencies align in time). Removing high frequencies blurs sharp edges, while distorting phase scrambles waveform shape even when magnitude is intact.</p>
-                    <p style="margin-top:10px;"><strong>Parseval's Energy Theorem</strong> proves that total signal energy is invariant across domains, allowing us to compute the exact fraction of energy contained within any finite frequency band $|\omega| \le \omega_c$ using the <strong>Energy Spectral Density (ESD)</strong> $|X(\omega)|^2$.</p>
+                    <p>Reconstructing a signal via the <strong>Inverse Fourier Transform</strong> requires both
+                        $|X(\omega)|$ (how much energy exists at each frequency) and $\angle X(\omega)$ (how frequencies
+                        align in time). Removing high frequencies blurs sharp edges, while distorting phase scrambles
+                        waveform shape even when magnitude is intact.</p>
+                    <p style="margin-top:10px;"><strong>Parseval's Energy Theorem</strong> proves that total signal
+                        energy is invariant across domains, allowing us to compute the exact fraction of energy
+                        contained within any finite frequency band $|\omega| \le \omega_c$ using the <strong>Energy
+                            Spectral Density (ESD)</strong> $|X(\omega)|^2$.</p>
                 </div>
 
                 <div class="card">
                     <h3>Energy vs. Power Signals</h3>
                     <ul>
-                        <li><strong>Energy Signals ($0 &lt; E &lt; \infty, P = 0$):</strong> Transient/aperiodic signals that decay to zero (e.g., $e^{-at}u(t)$, finite pulses).</li>
-                        <li><strong>Power Signals ($0 &lt; P &lt; \infty, E = \infty$):</strong> Persistent periodic or stationary signals (e.g., $\cos(\omega_0 t)$, square waves).</li>
-                        <li><strong>Conjugate Symmetry:</strong> For real $x(t)$, $X(-\omega) = X^*(\omega) \implies |X(-\omega)| = |X(\omega)|$ (even) and $\angle X(-\omega) = -\angle X(\omega)$ (odd).</li>
-                        <li><strong>Energy Spectral Density (ESD):</strong> $\Psi_x(\omega) = |X(\omega)|^2$ measures energy per unit frequency band.</li>
+                        <li><strong>Energy Signals ($0 &lt; E &lt; \infty, P = 0$):</strong> Transient/aperiodic signals
+                            that decay to zero (e.g., $e^{-at}u(t)$, finite pulses).</li>
+                        <li><strong>Power Signals ($0 &lt; P &lt; \infty, E = \infty$):</strong> Persistent periodic or
+                            stationary signals (e.g., $\cos(\omega_0 t)$, square waves).</li>
+                        <li><strong>Conjugate Symmetry:</strong> For real $x(t)$, $X(-\omega) = X^*(\omega) \implies
+                            |X(-\omega)| = |X(\omega)|$ (even) and $\angle X(-\omega) = -\angle X(\omega)$ (odd).</li>
+                        <li><strong>Energy Spectral Density (ESD):</strong> $\Psi_x(\omega) = |X(\omega)|^2$ measures
+                            energy per unit frequency band.</li>
                     </ul>
                 </div>
             </div>
@@ -861,24 +1161,28 @@
                 <h3>Parseval's Energy Relation &amp; Band-Limited Energy</h3>
                 <div class="formula-box">
                     <div class="formula-label">Energy Conservation Across Domains</div>
-                    $$E = \int_{-\infty}^{\infty} |x(t)|^2\,dt = \frac{1}{2\pi}\int_{-\infty}^{\infty} |X(\omega)|^2\,d\omega = \int_{-\infty}^{\infty} |X(f)|^2\,df$$
+                    $$E = \int_{-\infty}^{\infty} |x(t)|^2\,dt = \frac{1}{2\pi}\int_{-\infty}^{\infty}
+                    |X(\omega)|^2\,d\omega = \int_{-\infty}^{\infty} |X(f)|^2\,df$$
                 </div>
                 <div class="formula-box">
                     <div class="formula-label">Energy Captured in Band $|\omega| \le \omega_c$</div>
-                    $$E(\omega_c) = \frac{1}{2\pi}\int_{-\omega_c}^{\omega_c} |X(\omega)|^2\,d\omega = \frac{1}{\pi}\int_{0}^{\omega_c} |X(\omega)|^2\,d\omega \quad (\text{for real } x(t))$$
+                    $$E(\omega_c) = \frac{1}{2\pi}\int_{-\omega_c}^{\omega_c} |X(\omega)|^2\,d\omega =
+                    \frac{1}{\pi}\int_{0}^{\omega_c} |X(\omega)|^2\,d\omega \quad (\text{for real } x(t))$$
                 </div>
             </div>
 
             <div class="chapter-footer">
                 <button class="nav-pill-btn" onclick="switchTab('tab-9')">&larr; Prev: Ch 7</button>
-                <button class="nav-pill-btn primary" onclick="switchTab('tab-11')">Launch Unit 3 Lab: Continuous Spectrum &amp; Energy &rarr;</button>
+                <button class="nav-pill-btn primary" onclick="switchTab('tab-11')">Launch Unit 3 Lab: Continuous
+                    Spectrum &amp; Energy &rarr;</button>
             </div>
         </section>
 
         <!-- ==================== TAB 11: UNIT 3 VISUALIZATION ==================== -->
         <section class="tab-panel" id="tab-11">
             <div class="lab-frame-wrap">
-                <iframe class="lab-frame" data-src="unit3-spectrum.html" title="Unit 3: Continuous Fourier Transform, Duality and Energy Laboratory"></iframe>
+                <iframe class="lab-frame" data-src="unit3-spectrum.html"
+                    title="Unit 3: Continuous Fourier Transform, Duality and Energy Laboratory"></iframe>
             </div>
         </section>
 
@@ -912,8 +1216,13 @@
             if (activeBtn) {
                 activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
-            const headerEl = document.querySelector('.portfolio-header');
-            const targetY = (isLab && headerEl) ? headerEl.offsetHeight : 0;
+            const navEl = document.querySelector('.tab-nav-wrap');
+            if (navEl) {
+                document.documentElement.style.setProperty('--tab-nav-h', `${Math.ceil(navEl.getBoundingClientRect().height)}px`);
+            }
+            const targetY = (isLab && navEl)
+                ? Math.ceil(navEl.getBoundingClientRect().top + window.scrollY)
+                : 0;
             window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
 
@@ -933,5 +1242,5 @@
         }
     </script>
 </body>
-</html>
 
+</html>
