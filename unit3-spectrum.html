@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Lab — Continuous Fourier Transform, Duality &amp; Parseval Energy</title>
+    <style>
+        :root {
+            --bg-main: #0b0918;
+            --card-bg: #16132b;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #eceef8;
+            --text-dim: #9aa0c4;
+            --accent-blue: #4facfe;
+            --accent-purple: #8b7cf8;
+            --accent-cyan: #38ef7d;
+            --accent-coral: #ff7e5f;
+            --accent-amber: #feb47b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            padding: 8px 12px;
+            line-height: 1.4;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .lab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .lab-header h1 {
+            font-size: 1.15rem;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .lab-header p { color: var(--text-dim); font-size: 0.78rem; }
+
+        .signal-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+        .btn {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.16s ease;
+        }
+        .btn:hover { border-color: var(--accent-cyan); transform: translateY(-1px); }
+        .btn.active {
+            background: linear-gradient(135deg, rgba(56, 239, 125, 0.22), rgba(79, 172, 254, 0.2));
+            border-color: var(--accent-cyan);
+        }
+
+        .controls-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 11px;
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .ctrl-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.73rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .ctrl-item label span { color: var(--accent-cyan); font-family: monospace; }
+        input[type="range"] { width: 100%; accent-color: var(--accent-cyan); cursor: pointer; }
+
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .metric-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .metric-val { font-size: 0.94rem; font-weight: 700; color: var(--accent-cyan); font-family: monospace; }
+        .metric-lbl { font-size: 0.68rem; color: var(--text-dim); margin-top: 1px; }
+
+        .grid-2x2 {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 9px 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            min-width: 0;
+        }
+        .card-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .card-sub { font-size: 0.7rem; color: var(--text-dim); font-weight: 500; }
+        canvas {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: block;
+            border-radius: 9px;
+            background: #0d0b1e;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .grid-2x2 > * { min-width: 0; min-height: 0; }
+
+        @media (max-width: 960px) {
+            body { height: auto; width: 100%; overflow-y: auto; overflow-x: hidden; padding: 12px; }
+            .controls-panel { grid-template-columns: repeat(2, 1fr); }
+            .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+            .grid-2x2 { grid-template-columns: 1fr; grid-template-rows: auto; flex: none; }
+            canvas { flex: none; height: 210px; }
+        }
+        @media (max-width: 520px) {
+            .controls-panel { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lab-header">
+        <div>
+            <h1>Unit 3 Lab: Continuous Fourier Transform, Duality &amp; Parseval Energy</h1>
+            <p>Observe time–frequency duality, linear phase under time-shift, carrier modulation, IFT reconstruction, and Parseval's energy conservation.</p>
+        </div>
+        <div class="signal-bar">
+            <button class="btn active" onclick="setSignal('rect', this)">Rectangular Pulse</button>
+            <button class="btn" onclick="setSignal('exp_causal', this)">Causal e<sup>-at</sup>u(t)</button>
+            <button class="btn" onclick="setSignal('exp_double', this)">Double-Sided e<sup>-a|t|</sup></button>
+            <button class="btn" onclick="setSignal('gaussian', this)">Gaussian Pulse</button>
+            <button class="btn" onclick="setSignal('rf_pulse', this)">Modulated RF Pulse</button>
+        </div>
+    </div>
+
+    <div class="controls-panel">
+        <div class="ctrl-item">
+            <label><span id="lblParam" style="color:var(--text-dim)">Pulse Width &tau;</span> <span id="valParam">1.20 s</span></label>
+            <input type="range" id="sliderParam" min="0.3" max="3.0" step="0.05" value="1.2">
+        </div>
+        <div class="ctrl-item">
+            <label>Time Shift t<sub>0</sub> <span id="valShift">0.00 s</span></label>
+            <input type="range" id="sliderShift" min="-2.0" max="2.0" step="0.05" value="0">
+        </div>
+        <div class="ctrl-item">
+            <label>Modulation &omega;<sub>0</sub> <span id="valMod">8.0 rad/s</span></label>
+            <input type="range" id="sliderMod" min="2" max="16" step="0.5" value="8">
+        </div>
+        <div class="ctrl-item">
+            <label>Filter Cutoff &omega;<sub>c</sub> <span id="valCutoff">10.0 rad/s</span></label>
+            <input type="range" id="sliderCutoff" min="1.0" max="24.0" step="0.5" value="10.0">
+        </div>
+    </div>
+
+    <div class="metrics-strip">
+        <div class="metric-box">
+            <div class="metric-val" id="metEnergyT">1.200 J</div>
+            <div class="metric-lbl">Total Energy (Time) &int;|x(t)|&sup2;dt</div>
+        </div>
+        <div class="metric-box">
+            <div class="metric-val" id="metEnergyF">1.198 J</div>
+            <div class="metric-lbl">Total Energy (Freq) (1/2&pi;)&int;|X(&omega;)|&sup2;d&omega;</div>
+        </div>
+        <div class="metric-box">
+            <div class="metric-val" id="metBandPct">95.2%</div>
+            <div class="metric-lbl">Energy Captured in |&omega;| &le; &omega;<sub>c</sub></div>
+        </div>
+        <div class="metric-box">
+            <div class="metric-val" id="metBw">10.47 rad/s</div>
+            <div class="metric-lbl">Effective Bandwidth</div>
+        </div>
+    </div>
+
+    <div class="grid-2x2">
+        <div class="card">
+            <div class="card-title">
+                <span>Time Domain: x(t) &amp; Band-Limited Reconstruction x&#770;(t)</span>
+                <span class="card-sub">Cyan: Original x(t) &bull; Amber: IFT(&omega; &le; &omega;<sub>c</sub>)</span>
+            </div>
+            <canvas id="timeCanvas" height="240"></canvas>
+        </div>
+        <div class="card">
+            <div class="card-title">
+                <span>Continuous Magnitude Spectrum |X(&omega;)|</span>
+                <span class="card-sub">Shaded: Passband |&omega;| &le; &omega;<sub>c</sub></span>
+            </div>
+            <canvas id="magCanvas" height="240"></canvas>
+        </div>
+        <div class="card">
+            <div class="card-title">
+                <span>Phase Spectrum &ang;X(&omega;)</span>
+                <span class="card-sub">Time shift t<sub>0</sub> adds linear slope &minus;&omega;t<sub>0</sub></span>
+            </div>
+            <canvas id="phaseCanvas" height="240"></canvas>
+        </div>
+        <div class="card">
+            <div class="card-title">
+                <span>Energy Spectral Density |X(&omega;)|&sup2; &amp; Cumulative Energy</span>
+                <span class="card-sub">Blue: ESD &bull; Green: Cumulative %</span>
+            </div>
+            <canvas id="esdCanvas" height="240"></canvas>
+        </div>
+    </div>
+
+    <script>
+        let sigType = 'rect';
+        const sliderParam = document.getElementById('sliderParam');
+        const sliderShift = document.getElementById('sliderShift');
+        const sliderMod = document.getElementById('sliderMod');
+        const sliderCutoff = document.getElementById('sliderCutoff');
+
+        function setSignal(type, btn) {
+            sigType = type;
+            document.querySelectorAll('.signal-bar .btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const lbl = document.getElementById('lblParam');
+            if (type === 'rect' || type === 'rf_pulse') lbl.textContent = 'Pulse Width τ';
+            else if (type === 'gaussian') lbl.textContent = 'Std Dev σ';
+            else lbl.textContent = 'Decay Rate a';
+            updateAll();
+        }
+
+        [sliderParam, sliderShift, sliderMod, sliderCutoff].forEach(el => el.addEventListener('input', updateAll));
+
+        function evalTime(t, p, t0, w0) {
+            const u = t - t0;
+            if (sigType === 'rect') return Math.abs(u) <= p / 2 ? 1 : 0;
+            if (sigType === 'exp_causal') return u >= 0 ? Math.exp(-p * u) : 0;
+            if (sigType === 'exp_double') return Math.exp(-p * Math.abs(u));
+            if (sigType === 'gaussian') return Math.exp(-(u * u) / (2 * p * p));
+            if (sigType === 'rf_pulse') return (Math.abs(u) <= p / 2 ? 1 : 0) * Math.cos(w0 * u);
+            return 0;
+        }
+
+        // Analytical Fourier Transform X(w) = { re, im }
+        function evalFreq(w, p, t0, w0) {
+            let re = 0, im = 0;
+            if (sigType === 'rect') {
+                const arg = w * p / 2;
+                re = Math.abs(arg) < 1e-6 ? p : p * Math.sin(arg) / arg;
+            } else if (sigType === 'exp_causal') {
+                const den = p * p + w * w;
+                re = p / den;
+                im = -w / den;
+            } else if (sigType === 'exp_double') {
+                re = (2 * p) / (p * p + w * w);
+            } else if (sigType === 'gaussian') {
+                re = p * Math.sqrt(2 * Math.PI) * Math.exp(-0.5 * p * p * w * w);
+            } else if (sigType === 'rf_pulse') {
+                const a1 = (w - w0) * p / 2;
+                const a2 = (w + w0) * p / 2;
+                const s1 = Math.abs(a1) < 1e-6 ? p : p * Math.sin(a1) / a1;
+                const s2 = Math.abs(a2) < 1e-6 ? p : p * Math.sin(a2) / a2;
+                re = 0.5 * (s1 + s2);
+            }
+
+            // Apply time-shift factor e^(-j * w * t0)
+            const c = Math.cos(w * t0);
+            const s = -Math.sin(w * t0);
+            return { re: re * c - im * s, im: re * s + im * c };
+        }
+
+        const canvasSizes = new Map();
+        function resizeAllCanvases() {
+            const dpr = window.devicePixelRatio || 1;
+            ['timeCanvas', 'magCanvas', 'phaseCanvas', 'esdCanvas'].forEach(id => {
+                const canvas = document.getElementById(id);
+                const rect = canvas.getBoundingClientRect();
+                const W = Math.max(240, Math.round(rect.width));
+                const H = Math.max(120, Math.round(rect.height));
+                const w = Math.round(W * dpr);
+                const h = Math.round(H * dpr);
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                }
+                canvasSizes.set(canvas, { W, H, dpr });
+            });
+        }
+
+        function updateAll() {
+            const p = parseFloat(sliderParam.value);
+            const t0 = parseFloat(sliderShift.value);
+            const w0 = parseFloat(sliderMod.value);
+            const wc = parseFloat(sliderCutoff.value);
+
+            document.getElementById('valParam').textContent = (sigType === 'exp_causal' || sigType === 'exp_double') ? `${p.toFixed(2)} s⁻¹` : `${p.toFixed(2)} s`;
+            document.getElementById('valShift').textContent = `${t0.toFixed(2)} s`;
+            document.getElementById('valMod').textContent = `${w0.toFixed(1)} rad/s`;
+            document.getElementById('valCutoff').textContent = `${wc.toFixed(1)} rad/s`;
+
+            // Numerical integration grids
+            const tMin = -5, tMax = 5, Nt = 320, dt = (tMax - tMin) / Nt;
+            const wMax = 25, Nw = 360, dw = (2 * wMax) / Nw;
+
+            const tPts = [], xPts = [];
+            let E_time = 0;
+            for (let i = 0; i <= Nt; i++) {
+                const t = tMin + i * dt;
+                const x = evalTime(t, p, t0, w0);
+                tPts.push(t); xPts.push(x);
+                E_time += x * x * dt;
+            }
+
+            const wPts = [], XPts = [], magPts = [], phasePts = [], esdPts = [];
+            let E_freq = 0, E_band = 0, maxMag = 1e-6, maxEsd = 1e-6;
+            for (let i = 0; i <= Nw; i++) {
+                const w = -wMax + i * dw;
+                const X = evalFreq(w, p, t0, w0);
+                const mag = Math.hypot(X.re, X.im);
+                const esd = mag * mag;
+                const ph = mag > 1e-4 ? Math.atan2(X.im, X.re) : 0;
+                wPts.push(w); XPts.push(X); magPts.push(mag); phasePts.push(ph); esdPts.push(esd);
+                if (mag > maxMag) maxMag = mag;
+                if (esd > maxEsd) maxEsd = esd;
+                E_freq += esd * dw / (2 * Math.PI);
+                if (Math.abs(w) <= wc) E_band += esd * dw / (2 * Math.PI);
+            }
+
+            // Reconstruct x_hat(t) via Inverse Fourier Transform over [-wc, wc]
+            const xHatPts = [];
+            for (let i = 0; i <= Nt; i++) {
+                const t = tPts[i];
+                let sum = 0;
+                for (let j = 0; j <= Nw; j++) {
+                    const w = wPts[j];
+                    if (Math.abs(w) <= wc) {
+                        const X = XPts[j];
+                        sum += (X.re * Math.cos(w * t) - X.im * Math.sin(w * t)) * dw;
+                    }
+                }
+                xHatPts.push(sum / (2 * Math.PI));
+            }
+
+            // Metrics
+            document.getElementById('metEnergyT').textContent = `${E_time.toFixed(3)} J`;
+            document.getElementById('metEnergyF').textContent = `${E_freq.toFixed(3)} J`;
+            const pct = E_freq > 1e-6 ? Math.min(100, (E_band / E_freq) * 100) : 0;
+            document.getElementById('metBandPct').textContent = `${pct.toFixed(1)}%`;
+            const bwText = (sigType === 'rect' || sigType === 'rf_pulse') ? `${(4 * Math.PI / p).toFixed(2)} rad/s` : `${(2 * p).toFixed(2)} rad/s`;
+            document.getElementById('metBw').textContent = bwText;
+
+            drawTime(tPts, xPts, xHatPts, tMin, tMax);
+            drawMag(wPts, magPts, maxMag, wMax, wc);
+            drawPhase(wPts, phasePts, wMax, wc);
+            drawEsd(wPts, esdPts, maxEsd, wMax, wc, E_freq);
+        }
+
+        function drawAxes(ctx, W, H, zeroY, labelX) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, zeroY); ctx.lineTo(W, zeroY);
+            ctx.moveTo(W * 0.5, 0); ctx.lineTo(W * 0.5, H);
+            ctx.stroke();
+            ctx.fillStyle = '#9aa0c4';
+            ctx.font = '11px sans-serif';
+            ctx.fillText(labelX, W - 34, zeroY - 6);
+        }
+
+        function drawTime(tPts, xPts, xHatPts, tMin, tMax) {
+            const c = document.getElementById('timeCanvas');
+            const ctx = c.getContext('2d');
+            const { W, H, dpr } = canvasSizes.get(c) || { W: 600, H: 240, dpr: 1 };
+            ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+            const midY = H * 0.62;
+            drawAxes(ctx, W, H, midY, 't (s)');
+
+            const mapX = t => ((t - tMin) / (tMax - tMin)) * W;
+            const mapY = y => midY - y * (H * 0.42);
+
+            // Original x(t)
+            ctx.strokeStyle = '#38ef7d'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            tPts.forEach((t, i) => {
+                const px = mapX(t), py = mapY(xPts[i]);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+
+            // Reconstructed x_hat(t)
+            ctx.strokeStyle = '#feb47b'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+            ctx.beginPath();
+            tPts.forEach((t, i) => {
+                const px = mapX(t), py = mapY(xHatPts[i]);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.stroke(); ctx.setLineDash([]);
+            ctx.restore();
+        }
+
+        function drawMag(wPts, magPts, maxMag, wMax, wc) {
+            const c = document.getElementById('magCanvas');
+            const ctx = c.getContext('2d');
+            const { W, H, dpr } = canvasSizes.get(c) || { W: 600, H: 240, dpr: 1 };
+            ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+            const baseY = H - 24;
+            const mapX = w => ((w + wMax) / (2 * wMax)) * W;
+
+            // Passband highlight
+            const x1 = mapX(-wc), x2 = mapX(wc);
+            ctx.fillStyle = 'rgba(79, 172, 254, 0.13)';
+            ctx.fillRect(x1, 0, x2 - x1, baseY);
+            ctx.strokeStyle = 'rgba(79, 172, 254, 0.5)';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(x1, 0); ctx.lineTo(x1, baseY); ctx.moveTo(x2, 0); ctx.lineTo(x2, baseY); ctx.stroke();
+            ctx.setLineDash([]);
+
+            drawAxes(ctx, W, H, baseY, 'ω');
+            ctx.strokeStyle = '#4facfe'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            wPts.forEach((w, i) => {
+                const px = mapX(w), py = baseY - (magPts[i] / maxMag) * (H - 42);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawPhase(wPts, phasePts, wMax, wc) {
+            const c = document.getElementById('phaseCanvas');
+            const ctx = c.getContext('2d');
+            const { W, H, dpr } = canvasSizes.get(c) || { W: 600, H: 240, dpr: 1 };
+            ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+            const midY = H * 0.5;
+            drawAxes(ctx, W, H, midY, 'ω');
+            const mapX = w => ((w + wMax) / (2 * wMax)) * W;
+
+            ctx.strokeStyle = '#8b7cf8'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            wPts.forEach((w, i) => {
+                const px = mapX(w), py = midY - (phasePts[i] / Math.PI) * (H * 0.38);
+                if (i === 0 || Math.abs(phasePts[i] - phasePts[i - 1]) > 2.5) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawEsd(wPts, esdPts, maxEsd, wMax, wc, totalE) {
+            const c = document.getElementById('esdCanvas');
+            const ctx = c.getContext('2d');
+            const { W, H, dpr } = canvasSizes.get(c) || { W: 600, H: 240, dpr: 1 };
+            ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+            const baseY = H - 24;
+            const mapX = w => ((w + wMax) / (2 * wMax)) * W;
+            drawAxes(ctx, W, H, baseY, 'ω');
+
+            // ESD curve
+            ctx.fillStyle = 'rgba(79, 172, 254, 0.22)';
+            ctx.strokeStyle = '#4facfe'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, baseY);
+            wPts.forEach((w, i) => {
+                const px = mapX(w), py = baseY - (esdPts[i] / maxEsd) * (H - 42);
+                ctx.lineTo(px, py);
+            });
+            ctx.lineTo(W, baseY); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+
+            // Cumulative Energy % from 0 -> wMax
+            const dw = wPts[1] - wPts[0];
+            let cum = 0;
+            ctx.strokeStyle = '#38ef7d'; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            wPts.forEach((w, i) => {
+                cum += esdPts[i] * dw / (2 * Math.PI);
+                const px = mapX(w);
+                const py = baseY - Math.min(1, cum / Math.max(1e-6, totalE)) * (H - 42);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                resizeAllCanvases();
+                updateAll();
+            }, 100);
+        });
+        resizeAllCanvases();
+        updateAll();
+    </script>
+</body>
+</html>
+

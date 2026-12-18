@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Lab — Car Suspension, RLC Analogy & s-Plane Dynamics</title>
+    <style>
+        :root {
+            --bg-main: #0b0918;
+            --card-bg: #16132b;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #eceef8;
+            --text-dim: #9aa0c4;
+            --accent-blue: #4facfe;
+            --accent-purple: #8b7cf8;
+            --accent-cyan: #38ef7d;
+            --accent-coral: #ff7e5f;
+            --accent-amber: #feb47b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            padding: 8px 12px;
+            line-height: 1.4;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .lab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .lab-header h1 {
+            font-size: 1.15rem;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .lab-header p { color: var(--text-dim); font-size: 0.78rem; }
+
+        .preset-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .btn {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.16s ease;
+        }
+        .btn:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+        .btn.active {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.25), rgba(56, 239, 125, 0.2));
+            border-color: var(--accent-cyan);
+        }
+        .btn.danger { border-color: rgba(255, 126, 95, 0.45); color: #ffb3a1; }
+
+        .layout {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            min-width: 0;
+        }
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+            flex-shrink: 0;
+        }
+        .badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        .badge-stable { background: rgba(56, 239, 125, 0.18); color: #5ef296; }
+        .badge-marginal { background: rgba(254, 180, 123, 0.2); color: #feb47b; }
+        .badge-unstable { background: rgba(255, 126, 95, 0.22); color: #ff8c73; }
+
+        canvas {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: block;
+            border-radius: 9px;
+            background: #0d0b1e;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .layout > *, .right-col > * { min-width: 0; min-height: 0; }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        .ctrl-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 6px 9px;
+        }
+        .ctrl-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .ctrl-item label span { color: var(--accent-blue); font-family: monospace; }
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+        select {
+            width: 100%;
+            padding: 4px 6px;
+            border-radius: 6px;
+            background: #0d0b1e;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            font-size: 0.75rem;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        .metric-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 5px 8px;
+            text-align: center;
+        }
+        .metric-val { font-size: 0.88rem; font-weight: 700; color: var(--accent-cyan); font-family: monospace; }
+        .metric-lbl { font-size: 0.67rem; color: var(--text-dim); margin-top: 1px; }
+
+        .analogy-box {
+            margin-top: 7px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(79, 172, 254, 0.07);
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            font-size: 0.74rem;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+        .analogy-box strong { color: var(--text-main); }
+        .right-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+        .right-col .card { flex: 1; min-height: 0; }
+
+        @media (max-width: 960px) {
+            body { height: auto; width: 100%; overflow-y: auto; overflow-x: hidden; padding: 12px; }
+            .layout { grid-template-columns: 1fr; flex: none; }
+            .controls-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-row { grid-template-columns: repeat(2, 1fr); }
+            #carCanvas { flex: none; height: 270px; }
+            #sPlaneCanvas, #waveCanvas { flex: none; height: 210px; }
+        }
+        @media (max-width: 520px) {
+            .controls-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lab-header">
+        <div>
+            <h1>Unit 2 Lab: Car Suspension, RLC Analogy &amp; s-Plane Dynamics</h1>
+            <p>Explore 2nd-order Laplace poles, damping ratio (&zeta;), natural frequency (&omega;<sub>n</sub>), and transient response on a live quarter-car suspension.</p>
+        </div>
+        <div class="preset-bar">
+            <button class="btn active" onclick="applyPreset('underdamped', this)">Underdamped (&zeta;=0.25)</button>
+            <button class="btn" onclick="applyPreset('critical', this)">Critically Damped (&zeta;=1.0)</button>
+            <button class="btn" onclick="applyPreset('overdamped', this)">Overdamped (&zeta;=1.8)</button>
+            <button class="btn" onclick="applyPreset('undamped', this)">Undamped (&zeta;=0)</button>
+            <button class="btn danger" onclick="applyPreset('unstable', this)">Unstable (RHP Pole)</button>
+            <span class="btn" id="customModeChip" style="display:none; border-color: var(--accent-purple); color: #c4b8ff; background: rgba(139,124,248,0.18); cursor: default;">Custom Mode</span>
+            <button class="btn" onclick="placeBump()" style="margin-left:auto; border-color: var(--accent-amber); color: var(--accent-amber);">Place Bump</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <!-- Left: Car Suspension Animation + Controls -->
+        <div class="card">
+            <div class="card-title">
+                <span>Quarter-Car Suspension &amp; Tire Cutaway</span>
+                <span class="badge badge-stable" id="regimeBadge">Underdamped (Stable)</span>
+            </div>
+            <canvas id="carCanvas" height="360"></canvas>
+
+            <div class="controls-grid">
+                <div class="ctrl-item">
+                    <label>Mass m (L equiv.) <span id="valM">250 kg</span></label>
+                    <input type="range" id="sliderM" min="100" max="500" step="10" value="250">
+                </div>
+                <div class="ctrl-item">
+                    <label>Spring k (1/C equiv.) <span id="valK">16000 N/m</span></label>
+                    <input type="range" id="sliderK" min="4000" max="40000" step="500" value="16000">
+                </div>
+                <div class="ctrl-item">
+                    <label>Damper c (R equiv.) <span id="valC">1000 N&middot;s/m</span></label>
+                    <input type="range" id="sliderC" min="-400" max="9000" step="50" value="1000">
+                </div>
+                <div class="ctrl-item">
+                    <label>Road Excitation</label>
+                    <select id="roadType">
+                        <option value="bump">Speed Bump (Pulse)</option>
+                        <option value="step">Curb Step Up (u(t))</option>
+                        <option value="impulse">Sharp Pothole (&delta;(t))</option>
+                        <option value="sine">Washboard Road (Steady-State)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-box">
+                    <div class="metric-val" id="metWn">8.00 rad/s</div>
+                    <div class="metric-lbl">Natural Freq &omega;<sub>n</sub></div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val" id="metZeta">0.250</div>
+                    <div class="metric-lbl">Damping Ratio &zeta;</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val" id="metPoles">-2.00 &plusmn; j7.75</div>
+                    <div class="metric-lbl">s-Plane Poles</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val" id="metTs">2.00 s</div>
+                    <div class="metric-lbl">2% Settling Time</div>
+                </div>
+            </div>
+
+            <div class="analogy-box" id="analogyBox">
+                <strong>Series RLC Circuit Analogy:</strong>
+                L = 250 mH, R = 1000 m&Omega;, C = 62.5 &mu;F &bull;
+                Transfer Function: <strong>H(s) = &omega;<sub>n</sub>&sup2; / (s&sup2; + 2&zeta;&omega;<sub>n</sub>s + &omega;<sub>n</sub>&sup2;)</strong>
+            </div>
+        </div>
+
+        <!-- Right: s-Plane + Time Response -->
+        <div class="right-col">
+            <div class="card">
+                <div class="card-title">
+                    <span>s-Plane Pole-Zero Map &amp; ROC</span>
+                    <span style="font-size:0.76rem; color:var(--text-dim);">s = &sigma; + j&omega;</span>
+                </div>
+                <canvas id="sPlaneCanvas" height="235"></canvas>
+            </div>
+            <div class="card">
+                <div class="card-title">
+                    <span>Height vs. Time (Last 10s Rolling)</span>
+                    <span style="font-size:0.76rem; color:var(--text-dim);">Blue: Chassis y(t) &bull; Amber: Road r(t)</span>
+                </div>
+                <canvas id="waveCanvas" height="225"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const carCanvas = document.getElementById('carCanvas');
+        const sPlaneCanvas = document.getElementById('sPlaneCanvas');
+        const waveCanvas = document.getElementById('waveCanvas');
+        const carCtx = carCanvas.getContext('2d');
+        const sCtx = sPlaneCanvas.getContext('2d');
+        const wCtx = waveCanvas.getContext('2d');
+
+        // Physical state
+        let m = 250, k = 16000, c = 1000;
+        let y = 0, v = 0; // chassis displacement & velocity
+        let roadX = 0, wheelAngle = 0;
+        let simTime = 0;
+        let stepActive = false;
+        let bumps = []; // { x, r, h } scrolling leftward toward the wheel
+        const ROAD_SPEED = 175; // px/s
+        const WHEEL_R = 54;
+        const PX_PER_METER = 125;
+        let history = [];
+        const HISTORY_WINDOW_SEC = 10.0;
+
+        const sliderM = document.getElementById('sliderM');
+        const sliderK = document.getElementById('sliderK');
+        const sliderC = document.getElementById('sliderC');
+        const roadTypeEl = document.getElementById('roadType');
+        const customModeChip = document.getElementById('customModeChip');
+
+        function syncParams(fromSlider = false) {
+            if (fromSlider) {
+                document.querySelectorAll('.preset-bar .btn').forEach(b => b.classList.remove('active'));
+                customModeChip.style.display = 'inline-block';
+            }
+            m = parseFloat(sliderM.value);
+            k = parseFloat(sliderK.value);
+            c = parseFloat(sliderC.value);
+            document.getElementById('valM').textContent = `${m} kg`;
+            document.getElementById('valK').textContent = `${k} N/m`;
+            document.getElementById('valC').textContent = `${c} N·s/m`;
+            updateMetrics();
+        }
+
+        [sliderM, sliderK, sliderC].forEach(el => el.addEventListener('input', () => syncParams(true)));
+        roadTypeEl.addEventListener('change', () => {
+            y = 0; v = 0; simTime = 0; history = []; bumps = [];
+            if (roadTypeEl.value === 'step') stepActive = true;
+            else stepActive = false;
+            if (roadTypeEl.value === 'bump' || roadTypeEl.value === 'impulse') placeBump();
+        });
+
+        function applyPreset(name, btn) {
+            document.querySelectorAll('.preset-bar .btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            customModeChip.style.display = 'none';
+            m = 250; k = 16000;
+            const cCrit = 2 * Math.sqrt(m * k); // 4000
+            if (name === 'underdamped') c = 1000;
+            else if (name === 'critical') c = cCrit;
+            else if (name === 'overdamped') c = 7200;
+            else if (name === 'undamped') c = 0;
+            else if (name === 'unstable') c = -300;
+            sliderM.value = m; sliderK.value = k; sliderC.value = c;
+            y = 0; v = 0; history = [];
+            placeBump();
+            syncParams(false);
+        }
+
+        function placeBump() {
+            const { W } = canvasSizes.get(carCanvas) || { W: 700 };
+            const isImpulse = roadTypeEl.value === 'impulse';
+            const radius = isImpulse ? 18 : 44;
+            const height = isImpulse ? 42 : 38;
+            // Spawn outside the right edge of the canvas so it scrolls leftward to the wheel
+            bumps.push({ x: W + radius + 16, r: radius, h: height });
+        }
+
+        function computePoles() {
+            const wn = Math.sqrt(k / m);
+            const zeta = c / (2 * Math.sqrt(m * k));
+            let p1, p2;
+            const disc = zeta * zeta - 1;
+            if (disc < -1e-6) {
+                const real = -zeta * wn;
+                const imag = wn * Math.sqrt(-disc);
+                p1 = { re: real, im: imag };
+                p2 = { re: real, im: -imag };
+            } else {
+                const s = wn * Math.sqrt(Math.max(0, disc));
+                p1 = { re: -zeta * wn + s, im: 0 };
+                p2 = { re: -zeta * wn - s, im: 0 };
+            }
+            return { wn, zeta, p1, p2 };
+        }
+
+        function updateMetrics() {
+            const { wn, zeta, p1, p2 } = computePoles();
+            document.getElementById('metWn').textContent = `${wn.toFixed(2)} rad/s`;
+            document.getElementById('metZeta').textContent = zeta.toFixed(3);
+
+            const poleTxt = Math.abs(p1.im) > 1e-3
+                ? `${p1.re.toFixed(2)} ± j${Math.abs(p1.im).toFixed(2)}`
+                : `${p1.re.toFixed(2)}, ${p2.re.toFixed(2)}`;
+            document.getElementById('metPoles').textContent = poleTxt;
+
+            const badge = document.getElementById('regimeBadge');
+            let tsTxt = '∞';
+            if (zeta < 0) {
+                badge.textContent = 'Unstable (RHP Pole!)';
+                badge.className = 'badge badge-unstable';
+            } else if (zeta === 0) {
+                badge.textContent = 'Undamped (Marginally Stable)';
+                badge.className = 'badge badge-marginal';
+            } else if (zeta < 0.99) {
+                badge.textContent = 'Underdamped (Stable)';
+                badge.className = 'badge badge-stable';
+                tsTxt = `${(4 / (zeta * wn)).toFixed(2)} s`;
+            } else if (zeta <= 1.01) {
+                badge.textContent = 'Critically Damped (Optimal)';
+                badge.className = 'badge badge-stable';
+                tsTxt = `${(4 / wn).toFixed(2)} s`;
+            } else {
+                badge.textContent = 'Overdamped (Stable)';
+                badge.className = 'badge badge-stable';
+                const slowPole = Math.max(p1.re, p2.re);
+                tsTxt = `${(4 / Math.abs(slowPole)).toFixed(2)} s`;
+            }
+            document.getElementById('metTs').textContent = tsTxt;
+
+            const capMicro = (1e6 / k).toFixed(1);
+            document.getElementById('analogyBox').innerHTML =
+                `<strong>Series RLC Circuit Analogy:</strong> L = ${m} mH, R = ${c} m&Omega;, C = ${capMicro} &mu;F &bull; ` +
+                `<strong>H(s) = ${wn.toFixed(1)}&sup2; / (s&sup2; + ${(2 * zeta * wn).toFixed(2)}s + ${wn.toFixed(1)}&sup2;)</strong>`;
+        }
+
+        // Merged terrain height (px upward from roadBaseY) at screen x.
+        // Overlapping semicircle bumps merge via Math.max for a unified collision envelope.
+        function getTerrainHeightPx(x, W) {
+            let h = 0;
+            if (roadTypeEl.value === 'sine') {
+                h = 18 * (0.5 + 0.5 * Math.sin(4.5 * simTime - (W * 0.48 - x) * 0.025));
+            } else if (roadTypeEl.value === 'step' && stepActive) {
+                h = x > W * 0.48 ? 28 : 28;
+            }
+            for (let i = 0; i < bumps.length; i++) {
+                const b = bumps[i];
+                const dx = x - b.x;
+                if (Math.abs(dx) < b.r) {
+                    const bh = b.h * Math.sqrt(1 - (dx * dx) / (b.r * b.r));
+                    if (bh > h) h = bh;
+                }
+            }
+            return h;
+        }
+
+        // Exact circle-vs-terrain contact: minimum wheel center height above roadBaseY
+        function computeWheelContactPx(cx, W) {
+            let maxCenterH = WHEEL_R;
+            const samples = 36;
+            for (let i = 0; i <= samples; i++) {
+                const dx = -WHEEL_R + (2 * WHEEL_R * i) / samples;
+                const roadH = getTerrainHeightPx(cx + dx, W);
+                const chord = Math.sqrt(Math.max(0, WHEEL_R * WHEEL_R - dx * dx));
+                const requiredCenterH = roadH + chord;
+                if (requiredCenterH > maxCenterH) maxCenterH = requiredCenterH;
+            }
+            return maxCenterH;
+        }
+
+        const canvasSizes = new Map();
+        function resizeAllCanvases() {
+            const dpr = window.devicePixelRatio || 1;
+            [carCanvas, sPlaneCanvas, waveCanvas].forEach(canvas => {
+                const rect = canvas.getBoundingClientRect();
+                const W = Math.max(240, Math.round(rect.width));
+                const H = Math.max(120, Math.round(rect.height));
+                const w = Math.round(W * dpr);
+                const h = Math.round(H * dpr);
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                }
+                canvasSizes.set(canvas, { W, H, dpr });
+            });
+        }
+        let u2ResizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(u2ResizeTimer);
+            u2ResizeTimer = setTimeout(resizeAllCanvases, 100);
+        });
+        resizeAllCanvases();
+
+        function drawCarScene(r) {
+            const { W, H, dpr } = canvasSizes.get(carCanvas) || { W: 700, H: 360, dpr: 1 };
+            carCtx.save();
+            carCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            carCtx.clearRect(0, 0, W, H);
+
+            // Sky / Studio gradient
+            const bgGrad = carCtx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#0f0c24');
+            bgGrad.addColorStop(0.75, '#171336');
+            bgGrad.addColorStop(1, '#121024');
+            carCtx.fillStyle = bgGrad;
+            carCtx.fillRect(0, 0, W, H);
+
+            // Subtle grid
+            carCtx.strokeStyle = 'rgba(255,255,255,0.04)';
+            carCtx.lineWidth = 1;
+            for (let x = 0; x < W; x += 40) {
+                carCtx.beginPath(); carCtx.moveTo(x, 0); carCtx.lineTo(x, H); carCtx.stroke();
+            }
+
+            const roadBaseY = H - 48;
+            const cx = W * 0.48;
+            const wheelR = WHEEL_R;
+            const wheelCenterH = computeWheelContactPx(cx, W);
+            const wheelY = roadBaseY - wheelCenterH;
+            const clampedY = Math.max(-0.65, Math.min(0.65, y));
+            const chassisOffsetPx = clampedY * PX_PER_METER;
+
+            // Scrolling Road Surface (merged semicircle bumps + continuous terrain)
+            carCtx.fillStyle = '#1e2038';
+            carCtx.fillRect(0, roadBaseY, W, H - roadBaseY);
+            carCtx.strokeStyle = '#4facfe';
+            carCtx.lineWidth = 2.5;
+            carCtx.beginPath();
+            for (let x = 0; x <= W; x += 4) {
+                const ry = roadBaseY - getTerrainHeightPx(x, W);
+                if (x === 0) carCtx.moveTo(x, ry);
+                else carCtx.lineTo(x, ry);
+            }
+            carCtx.stroke();
+
+            // Dashed road lane markings
+            carCtx.strokeStyle = 'rgba(254, 180, 123, 0.45)';
+            carCtx.lineWidth = 3;
+            carCtx.setLineDash([24, 24]);
+            carCtx.lineDashOffset = roadX % 48;
+            carCtx.beginPath();
+            carCtx.moveTo(0, roadBaseY + 24);
+            carCtx.lineTo(W, roadBaseY + 24);
+            carCtx.stroke();
+            carCtx.setLineDash([]);
+
+            const archRadius = 112;
+            const bodySillY = roadBaseY - 102 - chassisOffsetPx;
+            const topMountY = bodySillY - 135;
+            const botMountY = wheelY;
+
+            // Oversized Rear Quarter-Panel Cutaway (4x zoomed, clipped at top & right edges)
+            carCtx.save();
+            const bodyGrad = carCtx.createLinearGradient(0, 0, 0, bodySillY);
+            bodyGrad.addColorStop(0, 'rgba(79, 172, 254, 0.22)');
+            bodyGrad.addColorStop(1, 'rgba(24, 21, 48, 0.85)');
+            carCtx.fillStyle = bodyGrad;
+            carCtx.strokeStyle = '#4facfe';
+            carCtx.lineWidth = 2.6;
+
+            carCtx.beginPath();
+            // Rear bumper bottom-left
+            carCtx.moveTo(cx - 320, bodySillY - 8);
+            // Rear fascia & taillight curve going up off-canvas
+            carCtx.lineTo(cx - 332, bodySillY - 95);
+            carCtx.quadraticCurveTo(cx - 315, -40, cx - 220, -40);
+            // Extends off right edge of canvas (no windows/roof needed)
+            carCtx.lineTo(W + 60, -40);
+            carCtx.lineTo(W + 60, bodySillY);
+            // Rocker panel & Rear Wheel Arch Cutout
+            carCtx.lineTo(cx + archRadius, bodySillY);
+            carCtx.arc(cx, bodySillY, archRadius, 0, Math.PI, true);
+            carCtx.lineTo(cx - 320, bodySillY - 8);
+            carCtx.closePath();
+            carCtx.fill();
+            carCtx.stroke();
+
+            // Subtle rear taillight & fender crease
+            carCtx.fillStyle = '#ff5e57';
+            carCtx.beginPath();
+            carCtx.roundRect(cx - 328, bodySillY - 92, 34, 16, 4);
+            carCtx.fill();
+
+            carCtx.strokeStyle = 'rgba(79, 172, 254, 0.28)';
+            carCtx.lineWidth = 1.5;
+            carCtx.beginPath();
+            carCtx.arc(cx, bodySillY, archRadius + 14, Math.PI + 0.12, -0.12, false);
+            carCtx.stroke();
+            carCtx.restore();
+
+            // Upper Strut Mount Tower inside Wheel Well
+            carCtx.fillStyle = '#2a2f4f';
+            carCtx.strokeStyle = '#6c75a8';
+            carCtx.lineWidth = 2;
+            carCtx.fillRect(cx - 28, topMountY - 12, 56, 12);
+            carCtx.strokeRect(cx - 28, topMountY - 12, 56, 12);
+
+            // Coaxial Coil-Over Strut: 3D Helical Spring + Central Hydraulic Shock Absorber
+            const springR = 24;
+            const coils = 6.5;
+            const totalTheta = coils * Math.PI * 2;
+            const span = Math.max(40, botMountY - topMountY);
+            const steps = 180;
+            const midY = (topMountY + botMountY) * 0.5;
+
+            function drawHelixHalf(isFront) {
+                carCtx.lineCap = 'round';
+                carCtx.lineJoin = 'round';
+                carCtx.lineWidth = isFront ? 5.2 : 4.2;
+                carCtx.strokeStyle = isFront ? '#38ef7d' : '#1b7f48';
+                let drawing = false;
+                carCtx.beginPath();
+                for (let i = 0; i <= steps; i++) {
+                    const u = i / steps;
+                    const theta = u * totalTheta;
+                    const depth = Math.sin(theta); // >0 front, <0 back
+                    const sx = cx + springR * Math.cos(theta);
+                    const sy = topMountY + u * span + 5 * depth;
+                    const match = isFront ? (depth >= 0) : (depth < 0);
+                    if (match) {
+                        if (!drawing) { carCtx.moveTo(sx, sy); drawing = true; }
+                        else carCtx.lineTo(sx, sy);
+                    } else {
+                        if (drawing) { carCtx.stroke(); carCtx.beginPath(); drawing = false; }
+                    }
+                }
+                if (drawing) carCtx.stroke();
+            }
+
+            // 1. Back coils behind shock absorber
+            drawHelixHalf(false);
+
+            // 2. Central Hydraulic Shock Absorber (Damper)
+            carCtx.fillStyle = 'rgba(255, 126, 95, 0.34)';
+            carCtx.strokeStyle = '#ff7e5f';
+            carCtx.lineWidth = 2;
+            carCtx.fillRect(cx - 10, midY - 14, 20, botMountY - midY + 14);
+            carCtx.strokeRect(cx - 10, midY - 14, 20, botMountY - midY + 14);
+            // Chrome piston rod
+            carCtx.strokeStyle = '#e6e8f5';
+            carCtx.lineWidth = 5;
+            carCtx.beginPath();
+            carCtx.moveTo(cx, topMountY);
+            carCtx.lineTo(cx, midY + 12);
+            carCtx.stroke();
+            // Internal damper piston
+            carCtx.fillStyle = '#feb47b';
+            carCtx.fillRect(cx - 8, midY + 10, 16, 7);
+
+            // 3. Front coils in front of shock absorber
+            drawHelixHalf(true);
+
+            // Rotating Rear Tire, Brake Disc & Alloy Rim
+            carCtx.save();
+            carCtx.translate(cx, wheelY);
+            carCtx.rotate(wheelAngle);
+            // Outer rubber tire
+            carCtx.fillStyle = '#181a28';
+            carCtx.strokeStyle = '#4a4f70';
+            carCtx.lineWidth = 3.5;
+            carCtx.beginPath();
+            carCtx.arc(0, 0, wheelR, 0, Math.PI * 2);
+            carCtx.fill();
+            carCtx.stroke();
+            // Tire tread notches
+            carCtx.strokeStyle = '#2d3250';
+            carCtx.lineWidth = 2.5;
+            for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
+                carCtx.beginPath();
+                carCtx.moveTo(Math.cos(a) * (wheelR - 7), Math.sin(a) * (wheelR - 7));
+                carCtx.lineTo(Math.cos(a) * wheelR, Math.sin(a) * wheelR);
+                carCtx.stroke();
+            }
+            // Brake disc
+            carCtx.fillStyle = '#22263e';
+            carCtx.beginPath();
+            carCtx.arc(0, 0, wheelR * 0.65, 0, Math.PI * 2);
+            carCtx.fill();
+            // Alloy rim
+            carCtx.strokeStyle = '#8b7cf8';
+            carCtx.lineWidth = 2.5;
+            carCtx.beginPath();
+            carCtx.arc(0, 0, wheelR * 0.62, 0, Math.PI * 2);
+            carCtx.stroke();
+            // 5 Spokes
+            carCtx.strokeStyle = '#cbd2f0';
+            carCtx.lineWidth = 3.5;
+            for (let i = 0; i < 5; i++) {
+                const a = (i * Math.PI * 2) / 5;
+                carCtx.beginPath();
+                carCtx.moveTo(0, 0);
+                carCtx.lineTo(Math.cos(a) * (wheelR * 0.58), Math.sin(a) * (wheelR * 0.58));
+                carCtx.stroke();
+            }
+            // Center hub
+            carCtx.fillStyle = '#ff7e5f';
+            carCtx.beginPath();
+            carCtx.arc(0, 0, 8, 0, Math.PI * 2);
+            carCtx.fill();
+            carCtx.restore();
+
+            // Telemetry HUD
+            carCtx.fillStyle = '#9aa0c4';
+            carCtx.font = '600 12px monospace';
+            carCtx.fillText(`y(t) = ${y.toFixed(3)} m`, 14, 24);
+            carCtx.fillText(`v(t) = ${v.toFixed(3)} m/s`, 14, 42);
+            carCtx.restore();
+        }
+
+        function drawSPlane() {
+            const { W, H, dpr } = canvasSizes.get(sPlaneCanvas) || { W: 450, H: 235, dpr: 1 };
+            sCtx.save();
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sCtx.clearRect(0, 0, W, H);
+
+            const cx = W * 0.62, cy = H * 0.5;
+            const scale = 14; // px per rad/s
+
+            // LHP Stable shading
+            sCtx.fillStyle = 'rgba(56, 239, 125, 0.06)';
+            sCtx.fillRect(0, 0, cx, H);
+            // RHP Unstable shading
+            sCtx.fillStyle = 'rgba(255, 126, 95, 0.07)';
+            sCtx.fillRect(cx, 0, W - cx, H);
+
+            const { p1, p2 } = computePoles();
+            const rocRight = Math.max(p1.re, p2.re);
+            const rocX = cx + rocRight * scale;
+            sCtx.fillStyle = 'rgba(79, 172, 254, 0.08)';
+            sCtx.fillRect(rocX, 0, W - rocX, H);
+            sCtx.strokeStyle = 'rgba(79, 172, 254, 0.45)';
+            sCtx.setLineDash([5, 4]);
+            sCtx.beginPath(); sCtx.moveTo(rocX, 0); sCtx.lineTo(rocX, H); sCtx.stroke();
+            sCtx.setLineDash([]);
+
+            // Axes
+            sCtx.strokeStyle = 'rgba(255,255,255,0.28)';
+            sCtx.lineWidth = 1.2;
+            sCtx.beginPath();
+            sCtx.moveTo(0, cy); sCtx.lineTo(W, cy);
+            sCtx.moveTo(cx, 0); sCtx.lineTo(cx, H);
+            sCtx.stroke();
+
+            sCtx.fillStyle = '#9aa0c4';
+            sCtx.font = '11px sans-serif';
+            sCtx.fillText('LHP (Stable)', 10, 18);
+            sCtx.fillText('RHP (Unstable)', W - 92, 18);
+            sCtx.fillText('jω', cx + 6, 14);
+            sCtx.fillText('σ', W - 14, cy - 6);
+            sCtx.fillStyle = '#4facfe';
+            sCtx.fillText('ROC →', Math.min(W - 46, rocX + 6), H - 10);
+
+            // Draw Poles (X)
+            [p1, p2].forEach(p => {
+                const px = Math.max(12, Math.min(W - 12, cx + p.re * scale));
+                const py = Math.max(12, Math.min(H - 12, cy - p.im * scale));
+                sCtx.strokeStyle = p.re > 0 ? '#ff7e5f' : '#38ef7d';
+                sCtx.lineWidth = 2.6;
+                sCtx.beginPath();
+                sCtx.moveTo(px - 6, py - 6); sCtx.lineTo(px + 6, py + 6);
+                sCtx.moveTo(px + 6, py - 6); sCtx.lineTo(px - 6, py + 6);
+                sCtx.stroke();
+            });
+            sCtx.restore();
+        }
+
+        function drawWave() {
+            const { W, H, dpr } = canvasSizes.get(waveCanvas) || { W: 450, H: 225, dpr: 1 };
+            wCtx.save();
+            wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            wCtx.clearRect(0, 0, W, H);
+
+            const padL = 42, padR = 12, padT = 14, padB = 22;
+            const plotW = W - padL - padR;
+            const midY = padT + (H - padT - padB) * 0.55;
+            const scaleY = (H - padT - padB) * 0.65;
+
+            // Grid & Axes
+            wCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+            wCtx.lineWidth = 1;
+            [-0.4, 0, 0.4].forEach(val => {
+                const gy = midY - val * scaleY;
+                wCtx.beginPath(); wCtx.moveTo(padL, gy); wCtx.lineTo(W - padR, gy); wCtx.stroke();
+                wCtx.fillStyle = '#7e84a8';
+                wCtx.font = '10px monospace';
+                wCtx.fillText(`${val >= 0 ? '+' : ''}${val.toFixed(1)}m`, 4, gy + 3);
+            });
+
+            // Time axis labels (-10s to 0s)
+            wCtx.fillStyle = '#7e84a8';
+            wCtx.font = '10px monospace';
+            [0, 0.5, 1].forEach(frac => {
+                const gx = padL + frac * plotW;
+                wCtx.beginPath(); wCtx.moveTo(gx, padT); wCtx.lineTo(gx, H - padB); wCtx.stroke();
+                const sec = Math.round((frac - 1) * HISTORY_WINDOW_SEC);
+                wCtx.fillText(sec === 0 ? 'now' : `${sec}s`, gx - (sec === 0 ? 18 : 10), H - 6);
+            });
+
+            if (history.length > 1) {
+                const tStart = simTime - HISTORY_WINDOW_SEC;
+                const mapX = t => padL + ((t - tStart) / HISTORY_WINDOW_SEC) * plotW;
+
+                // Road input r(t)
+                wCtx.strokeStyle = '#feb47b';
+                wCtx.lineWidth = 1.8;
+                wCtx.beginPath();
+                history.forEach((pt, i) => {
+                    const x = mapX(pt.t);
+                    const py = midY - pt.r * scaleY;
+                    if (i === 0) wCtx.moveTo(x, py); else wCtx.lineTo(x, py);
+                });
+                wCtx.stroke();
+
+                // Chassis response y(t)
+                wCtx.strokeStyle = '#4facfe';
+                wCtx.lineWidth = 2.5;
+                wCtx.beginPath();
+                history.forEach((pt, i) => {
+                    const x = mapX(pt.t);
+                    const py = midY - Math.max(-0.7, Math.min(0.7, pt.y)) * scaleY;
+                    if (i === 0) wCtx.moveTo(x, py); else wCtx.lineTo(x, py);
+                });
+                wCtx.stroke();
+            }
+            wCtx.restore();
+        }
+
+        let lastTs = null;
+        function loop(ts) {
+            if (!lastTs) lastTs = ts;
+            const dt = Math.min(0.03, (ts - lastTs) / 1000);
+            lastTs = ts;
+
+            const { W } = canvasSizes.get(carCanvas) || { W: 700 };
+            const cx = W * 0.48;
+            const subSteps = 6;
+            const hDt = dt / subSteps;
+            let r = 0;
+            for (let i = 0; i < subSteps; i++) {
+                simTime += hDt;
+                // Advance bumps leftward along the road
+                for (let j = 0; j < bumps.length; j++) {
+                    bumps[j].x -= ROAD_SPEED * hDt;
+                }
+                while (bumps.length > 0 && bumps[0].x + bumps[0].r < -40) {
+                    bumps.shift();
+                }
+                const wheelCenterH = computeWheelContactPx(cx, W);
+                r = (wheelCenterH - WHEEL_R) / PX_PER_METER;
+                // m*y'' + c*y' + k*y = k*r (base-excited suspension following terrain curve)
+                const acc = (k * (r - y) - c * v) / m;
+                v += acc * hDt;
+                y += v * hDt;
+                // Prevent runaway numerical overflow in unstable mode
+                if (Math.abs(y) > 5) { y = Math.sign(y) * 5; v = 0; }
+            }
+
+            roadX += dt * ROAD_SPEED;
+            wheelAngle += (ROAD_SPEED * dt) / WHEEL_R;
+            history.push({ t: simTime, y, r });
+            const cutoff = simTime - HISTORY_WINDOW_SEC;
+            while (history.length > 0 && history[0].t < cutoff) history.shift();
+
+            drawCarScene(r);
+            drawSPlane();
+            drawWave();
+            requestAnimationFrame(loop);
+        }
+
+        syncParams(false);
+        placeBump();
+        requestAnimationFrame(loop);
+    </script>
+</body>
+</html>
+
