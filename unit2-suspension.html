@@ -42,15 +42,14 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg-main);
             color: var(--text-main);
-            padding: 10px 14px;
-            line-height: 1.4;
-            min-height: 100vh;
+            padding: 8px 12px;
+            line-height: 1.35;
+            height: 100vh;
             width: 100%;
-            overflow-x: hidden;
-            overflow-y: auto;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 7px;
         }
 
         .lab-header {
@@ -119,7 +118,7 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 12px;
-            padding: 10px 12px;
+            padding: 8px 11px;
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
             display: flex;
             flex-direction: column;
@@ -169,12 +168,16 @@
         }
 
         #carCanvas {
-            height: 340px;
+            flex: 1;
+            min-height: 0;
+            height: 100%;
         }
 
         #sPlaneCanvas,
         #waveCanvas {
-            height: 235px;
+            flex: 1;
+            min-height: 0;
+            height: 100%;
         }
 
         .layout>*,
@@ -186,8 +189,8 @@
         .controls-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-            margin-top: 8px;
+            gap: 6px;
+            margin-top: 6px;
             flex-shrink: 0;
         }
 
@@ -231,8 +234,8 @@
         .metrics-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-top: 8px;
+            gap: 6px;
+            margin-top: 6px;
             flex-shrink: 0;
         }
 
@@ -258,12 +261,12 @@
         }
 
         .analogy-box {
-            margin-top: 7px;
-            padding: 6px 10px;
+            margin-top: 5px;
+            padding: 5px 9px;
             border-radius: 8px;
             background: rgba(79, 172, 254, 0.07);
             border: 1px solid rgba(79, 172, 254, 0.2);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--text-dim);
             flex-shrink: 0;
         }
@@ -275,7 +278,7 @@
         .right-col {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 7px;
             min-height: 0;
         }
 
